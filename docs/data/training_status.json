@@ -7,7 +7,7 @@
  "status_date": "2026-11-29",
  "training_status": "PRODUCTIVE_6",
  "fitness_trend": 0,
- "load_aerobic_low": 501,
+ "load_aerobic_low": 552,
  "load_aerobic_low_target": [
   433,
   952
@@ -17,19 +17,19 @@
   519,
   1039
  ],
- "load_anaerobic": 863,
+ "load_anaerobic": 909,
  "load_anaerobic_target": [
   173,
   519
  ],
  "load_balance_feedback": "AEROBIC_HIGH_SHORTAGE",
  "readiness_date": "2026-11-29",
- "readiness_score": 54,
+ "readiness_score": 51,
  "readiness_level": "moderate",
  "readiness_feedback": "well rested",
- "readiness_recovery_hours": 30,
+ "readiness_recovery_hours": 34,
  "readiness_hrv_factor": "very good",
- "readiness_acwr_factor": "good",
+ "readiness_acwr_factor": "moderate",
  "readiness_sleep_factor": "good",
  "readiness_sleep_history": "good",
  "readiness_stress_history": "good",

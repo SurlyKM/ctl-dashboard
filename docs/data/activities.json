@@ -5030,5 +5030,22 @@
   "aerobic_te": 3.0,
   "load": 144.3,
   "sport": "mtb"
+ },
+ {
+  "id": 25231603426,
+  "type": "mountain_biking",
+  "start": "2026-11-29 15:14:01",
+  "duration_s": 6298.31396484375,
+  "distance_m": 29466.30078125,
+  "elev_gain_m": 780.0,
+  "avg_hr": 126.0,
+  "max_hr": 171.0,
+  "avg_power": null,
+  "norm_power": null,
+  "calories": 837.0,
+  "training_load": 97.72386169433594,
+  "aerobic_te": 2.5,
+  "load": 97.7,
+  "sport": "mtb"
  }
 ]

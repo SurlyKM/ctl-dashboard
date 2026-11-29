@@ -1,12 +1,11 @@
 {
- "tsb": 39.2,
- "ctl": 70.2,
- "atl": 28.3,
- "readiness_score": 55,
+ "tsb": -5.6,
+ "ctl": 77.0,
+ "atl": 73.2,
+ "readiness_score": 51,
  "readiness_level": "moderate",
  "hrv_status": null,
- "resting_hr_14d_avg": 54.6,
+ "resting_hr_14d_avg": 54.4,
  "override": [],
- "generated_at": "2026-11-22T14:58:36.302797+00:00",
- "reviewed_week": "2026-11-23"
+ "generated_at": "2026-11-29T15:56:14.777489+00:00"
 }

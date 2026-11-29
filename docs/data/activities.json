@@ -1,22 +1,5 @@
 [
  {
-  "id": 22862334157,
-  "type": "lap_swimming",
-  "start": "2026-05-13 13:32:27",
-  "duration_s": 1152.758056640625,
-  "distance_m": 1000.0,
-  "elev_gain_m": null,
-  "avg_hr": 111.0,
-  "max_hr": 122.0,
-  "avg_power": null,
-  "norm_power": null,
-  "calories": 166.0,
-  "training_load": 9.77398681640625,
-  "aerobic_te": 0.699999988079071,
-  "load": 9.8,
-  "sport": "swim"
- },
- {
   "id": 22875553671,
   "type": "cycling",
   "start": "2026-05-14 08:39:46",

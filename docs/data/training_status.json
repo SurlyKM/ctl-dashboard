@@ -4,10 +4,10 @@
  "fitness_age": 33,
  "vo2max_generic_date": "2026-11-21",
  "vo2max_cycling_date": "2026-10-21",
- "status_date": "2026-11-29",
+ "status_date": "2026-11-30",
  "training_status": "PRODUCTIVE_6",
  "fitness_trend": 0,
- "load_aerobic_low": 552,
+ "load_aerobic_low": 549,
  "load_aerobic_low_target": [
   433,
   952
@@ -23,16 +23,16 @@
   519
  ],
  "load_balance_feedback": "AEROBIC_HIGH_SHORTAGE",
- "readiness_date": "2026-11-29",
- "readiness_score": 51,
+ "readiness_date": "2026-11-30",
+ "readiness_score": 64,
  "readiness_level": "moderate",
- "readiness_feedback": "well rested",
- "readiness_recovery_hours": 34,
+ "readiness_feedback": "boosted by good sleep",
+ "readiness_recovery_hours": 23,
  "readiness_hrv_factor": "very good",
- "readiness_acwr_factor": "moderate",
+ "readiness_acwr_factor": "good",
  "readiness_sleep_factor": "good",
  "readiness_sleep_history": "good",
  "readiness_stress_history": "good",
  "readiness_recovery_factor": "moderate",
- "readiness_hrv_weekly_avg": 46
+ "readiness_hrv_weekly_avg": 47
 }

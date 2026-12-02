@@ -1,22 +1,5 @@
 [
  {
-  "id": 22888088131,
-  "type": "cycling",
-  "start": "2026-05-15 17:21:00",
-  "duration_s": 1162.574951171875,
-  "distance_m": 4740.06982421875,
-  "elev_gain_m": 71.0,
-  "avg_hr": 101.0,
-  "max_hr": 135.0,
-  "avg_power": null,
-  "norm_power": null,
-  "calories": 112.0,
-  "training_load": 3.8877105712890625,
-  "aerobic_te": 0.20000000298023224,
-  "load": 3.9,
-  "sport": "cycling"
- },
- {
   "id": 22896445691,
   "type": "gravel_cycling",
   "start": "2026-05-16 10:08:24",
@@ -5047,5 +5030,39 @@
   "aerobic_te": 2.5,
   "load": 110.8,
   "sport": "mtb"
+ },
+ {
+  "id": 25261101688,
+  "type": "road_biking",
+  "start": "2026-12-02 05:49:18",
+  "duration_s": 3607.06005859375,
+  "distance_m": 26784.130859375,
+  "elev_gain_m": 250.0,
+  "avg_hr": 133.0,
+  "max_hr": 172.0,
+  "avg_power": 162.0,
+  "norm_power": 214.0,
+  "calories": 671.0,
+  "training_load": 82.74369812011719,
+  "aerobic_te": 2.5999999046325684,
+  "load": 82.7,
+  "sport": "cycling"
+ },
+ {
+  "id": 25263754665,
+  "type": "lap_swimming",
+  "start": "2026-12-02 14:41:19",
+  "duration_s": 1201.5999755859375,
+  "distance_m": 1000.0,
+  "elev_gain_m": null,
+  "avg_hr": 122.0,
+  "max_hr": 135.0,
+  "avg_power": null,
+  "norm_power": null,
+  "calories": 215.0,
+  "training_load": 21.002334594726562,
+  "aerobic_te": 1.600000023841858,
+  "load": 21.0,
+  "sport": "swim"
  }
 ]

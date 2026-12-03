@@ -2,7 +2,11 @@ name: Sync Garmin data
 
 on:
   schedule:
-    - cron: "30 5,7,9,13,17,20 * * *"
+    # Hourly from 5:17am to 10:17pm Sydney time. GitHub delays scheduled
+    # runs when Actions is busy (worst at the start of the hour, and :30 is
+    # also popular) and drops some outright, so an odd minute and frequent
+    # slots mean more of them actually run. Best effort, not a guarantee.
+    - cron: "17 5-22 * * *"
       timezone: "Australia/Sydney"
   workflow_dispatch:
     inputs:

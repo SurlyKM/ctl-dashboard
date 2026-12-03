@@ -5,7 +5,7 @@ on:
     # Wednesday 8pm local, after the day's training is synced. The cron is
     # evaluated in the timezone below, so this is local time, not UTC.
     # (Was "0 10", which with the timezone key ran at 10am Wednesday.)
-    - cron: "0 20 * * 3"
+    - cron: "0 13 * * 3"
       timezone: "Australia/Sydney"
   workflow_dispatch: {}
 

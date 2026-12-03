@@ -45,8 +45,8 @@ The 28-day load split in computed_assessment (low aerobic, high aerobic, anaerob
 
 <load_and_fatigue>
 Load figures are Garmin training load (EPOC based), not TSS. Garmin undercounts long low-intensity rides, so absolute TSS-style thresholds don't transfer. Judge form relative to fitness instead: form_pct = TSB / CTL x 100, provided in the data.
-- form_pct below -30, ACWR above 1.5, or recovery signals poor for several days: at most one quality session, reduce total volume by roughly 20-30%.
-- ACWR (acute:chronic load, computed from Garmin training load) uses Garmin's bands: below 0.8 low, 0.8-1.4 optimal, 1.5-1.9 high, 2.0+ very high. Keep the planned week's load inside acute_optimal_range where possible.
+- form_pct below -30, or recovery signals poor for several days: at most one quality session, reduce total volume by roughly 20-30%.
+- ACWR (acute:chronic load from Garmin training load; Garmin's bands: below 0.8 low, 0.8-1.4 optimal, 1.5-1.9 high, 2.0+ very high) is context, not a rule on its own. Check load_history first: a high ACWR straight after a light or disrupted week mostly reflects a low chronic baseline, not fatigue. Treat ACWR as a reason to reduce load only when it is 2.0 or more, or when it is 1.5 or more AND another signal agrees: form_pct below -30, HRV status unbalanced/low or the 7-day HRV average below baseline, or resting HR 5+ bpm above its 14-day average. When ACWR is high but nothing else agrees, keep the planned quality sessions, make sure easy days are genuinely easy (they are the usual source of excess load), and avoid adding extra volume. Say in coach_says how ACWR was weighed.
 - form_pct between -30 and -5: normal productive training.
 - form_pct above +15 for more than a few days: the athlete is fresh; this is a good week for quality, unless it is a planned taper.
 - Week-to-week load: avoid jumps of more than about 10% over the recent 4-week average, except when returning from a recovery week.

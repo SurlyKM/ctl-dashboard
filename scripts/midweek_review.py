@@ -9,7 +9,8 @@ Triggers (any one):
   - A planned session was missed (Mon to yesterday)
   - Substantial unplanned training was recorded
   - HRV status turned unbalanced/low since the plan was written
-  - ACWR moved out of Garmin's optimal band (0.8-1.4) since the plan was written
+  - ACWR 2.0 or more, or 1.5 or more with another warning (form below -30,
+    HRV unbalanced/low or below baseline, resting HR up)
   - Resting HR is RHR_RISE_BPM or more above its 14-day average
   - FORCE_REVIEW=1 (manual testing)
 
@@ -35,7 +36,9 @@ from generate_plan import (
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "docs" / "data"
 
-ACWR_OPTIMAL = (0.8, 1.4)     # Garmin's optimal band for acute:chronic load
+ACWR_HIGH = 1.5               # Garmin's 'high' band starts here
+ACWR_VERY_HIGH = 2.0          # Garmin's 'very high'; enough on its own
+FORM_PCT_FLOOR = -30          # same line the coaching rules use
 RHR_RISE_BPM = 5              # last night vs 14-day average
 UNPLANNED_LOAD_MIN = 60       # ignore commutes and short spins
 HRV_WARNING = {"UNBALANCED", "LOW", "POOR"}
@@ -72,20 +75,32 @@ def find_triggers(current: dict, snapshot: dict, comp: dict,
     if hrv_now in HRV_WARNING and hrv_then not in HRV_WARNING:
         reasons.append(f"HRV status changed to {hrv_now.lower()} (was {hrv_then.lower() or 'unknown'} on Sunday)")
 
-    # Like HRV: fire when ACWR leaves the optimal band, not every run while
-    # it stays out. An older snapshot without acwr counts as in band.
-    def in_band(r):
-        return r is None or ACWR_OPTIMAL[0] <= round(r, 1) <= ACWR_OPTIMAL[1]
-    acwr_now = current.get("computed_assessment", {}).get("acwr")
-    acwr_then = snapshot.get("acwr")
-    if acwr_now is not None and not in_band(acwr_now) and in_band(acwr_then):
-        side = "above" if acwr_now > ACWR_OPTIMAL[1] else "below"
-        reasons.append(f"ACWR {acwr_now} is {side} the optimal {ACWR_OPTIMAL[0]}-{ACWR_OPTIMAL[1]} band "
-                       f"(was {acwr_then if acwr_then is not None else 'unknown'} when planned)")
-
     rhr, rhr_avg = rec.get("resting_hr_last"), rec.get("resting_hr_14d_avg")
     if rhr and rhr_avg and rhr - rhr_avg >= RHR_RISE_BPM:
         reasons.append(f"resting HR {rhr} bpm is {rhr - rhr_avg:.0f} above its 14-day average")
+
+    # ACWR alone isn't enough: a big week after a light one pushes it high
+    # while the athlete is coping fine. Fire at very high, or at high when
+    # another signal agrees. Not repeated once the plan already knew about it.
+    acwr = current.get("computed_assessment", {}).get("acwr")
+    acwr_then = snapshot.get("acwr")
+    if acwr is not None and round(acwr, 1) >= ACWR_HIGH:
+        agree = []
+        form_pct = current.get("load", {}).get("form_pct")
+        if form_pct is not None and form_pct < FORM_PCT_FLOOR:
+            agree.append(f"form {form_pct}%")
+        hrv_7d, hrv_low = rec.get("hrv_7d_avg"), rec.get("hrv_baseline_low")
+        if hrv_now in HRV_WARNING:
+            agree.append(f"HRV {hrv_now.lower()}")
+        elif hrv_7d and hrv_low and hrv_7d < hrv_low:
+            agree.append(f"7-day HRV {hrv_7d} ms below baseline {hrv_low}")
+        if rhr and rhr_avg and rhr - rhr_avg >= RHR_RISE_BPM:
+            agree.append(f"resting HR +{rhr - rhr_avg:.0f}")
+        already = acwr_then is not None and round(acwr_then, 1) >= ACWR_HIGH
+        if round(acwr, 1) >= ACWR_VERY_HIGH and not already:
+            reasons.append(f"ACWR {acwr} is very high (2.0+)")
+        elif agree:
+            reasons.append(f"ACWR {acwr} is high, with {', '.join(agree)}")
     return reasons
 
 

@@ -4,8 +4,10 @@
  "atl": 73.2,
  "readiness_score": 51,
  "readiness_level": "moderate",
- "hrv_status": null,
+ "hrv_status": "BALANCED",
  "resting_hr_14d_avg": 54.4,
  "override": [],
- "generated_at": "2026-11-29T15:56:14.777489+00:00"
+ "generated_at": "2026-11-29T15:56:14.777489+00:00",
+ "acwr": 1.76,
+ "reviewed_week": "2026-11-30"
 }

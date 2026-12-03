@@ -5042,8 +5042,8 @@
   "aerobic_te": 3.0999999046325684,
   "anaerobic_te": 2.5,
   "te_label": "SPEED",
-  "recovery_time_min": 2013,
   "te_benefit": 7,
+  "recovery_time_min": 2013,
   "fit_checked": true,
   "load": 123.7,
   "sport": "mtb"
@@ -5064,8 +5064,8 @@
   "aerobic_te": 3.0,
   "anaerobic_te": 3.0,
   "te_label": "SPEED",
-  "recovery_time_min": 2922,
   "te_benefit": 7,
+  "recovery_time_min": 2922,
   "fit_checked": true,
   "load": 144.3,
   "sport": "mtb"
@@ -5086,8 +5086,8 @@
   "aerobic_te": 2.5,
   "anaerobic_te": 2.4000000953674316,
   "te_label": "SPEED",
-  "recovery_time_min": 2206,
   "te_benefit": 7,
+  "recovery_time_min": 2206,
   "fit_checked": true,
   "load": 97.7,
   "sport": "mtb"
@@ -5108,8 +5108,8 @@
   "aerobic_te": 2.9000000953674316,
   "anaerobic_te": 3.0999999046325684,
   "te_label": "SPEED",
-  "recovery_time_min": 3528,
   "te_benefit": 7,
+  "recovery_time_min": 3528,
   "fit_checked": true,
   "load": 154.0,
   "sport": "mtb"
@@ -5130,8 +5130,8 @@
   "aerobic_te": 2.700000047683716,
   "anaerobic_te": 2.0,
   "te_label": "AEROBIC_BASE",
-  "recovery_time_min": 2675,
   "te_benefit": 2,
+  "recovery_time_min": 2675,
   "fit_checked": true,
   "load": 86.3,
   "sport": "cycling"
@@ -5152,8 +5152,8 @@
   "aerobic_te": 2.5,
   "anaerobic_te": 2.700000047683716,
   "te_label": "SPEED",
-  "recovery_time_min": 4423,
   "te_benefit": 7,
+  "recovery_time_min": 4423,
   "fit_checked": true,
   "load": 110.8,
   "sport": "mtb"
@@ -5174,8 +5174,8 @@
   "aerobic_te": 2.5999999046325684,
   "anaerobic_te": 2.0999999046325684,
   "te_label": "AEROBIC_BASE",
-  "recovery_time_min": 3415,
   "te_benefit": 2,
+  "recovery_time_min": 3415,
   "fit_checked": true,
   "load": 82.7,
   "sport": "cycling"
@@ -5196,8 +5196,8 @@
   "aerobic_te": 1.600000023841858,
   "anaerobic_te": 0.0,
   "te_label": "RECOVERY",
-  "recovery_time_min": 2976,
   "te_benefit": 1,
+  "recovery_time_min": 2976,
   "fit_checked": true,
   "load": 21.0,
   "sport": "swim"
@@ -5218,8 +5218,8 @@
   "aerobic_te": 3.299999952316284,
   "anaerobic_te": 1.5,
   "te_label": "AEROBIC_BASE",
-  "recovery_time_min": 1872,
   "te_benefit": 2,
+  "recovery_time_min": 1872,
   "fit_checked": true,
   "load": 127.1,
   "sport": "cycling"

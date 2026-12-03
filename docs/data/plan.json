@@ -1,9 +1,9 @@
 {
  "week_start": "2026-11-30",
  "training_phase": "Build",
- "weekly_objective": "Turn last week's spike of mostly anaerobic MTB into structured aerobic-high work (tempo on Tuesday AM, threshold on Thursday) plus two heavy gym sessions, with total load brought back near fitness maintenance (~500-570 Garmin load).",
- "quality_sessions": 3,
- "coach_says": "Your recovery looks good: 7-day HRV is 46.7 ms against a 45.1 ms baseline, resting HR is falling (51 vs 54 bpm) and form is a productive -7%, so this is a normal build week. Last week's 834 load came almost entirely from hard-ish MTB rides, which is why Garmin shows too much anaerobic work and not enough tempo/threshold, so this week's quality is steady tempo climbs Tuesday morning and threshold Thursday, and the easy rides are meant to stay genuinely easy. Watch your easy days: keep Mon, Fri and Sun under about 50 load, and if resting HR wakes up 5+ bpm above 54 or HRV drops below baseline, use the fallbacks.",
+ "weekly_objective": "Absorb the two quality days and Wednesday's unplanned ride by keeping the rest of the week easy and shorter, so ACWR heads back toward the optimal band while the second strength session is kept at reduced volume.",
+ "quality_sessions": 2,
+ "coach_says": "Wednesday's extra ride, on top of Tuesday's double and Thursday's threshold, pushed your acute:chronic load to 1.76, well above the 0.8-1.4 band, so the rest of the week gets lighter. Friday becomes indoor yoga because of the showers, the heat and the load. Saturday's long ride drops to about 100 min of Z2 with a 2-set Workout B, and Sunday's MTB is cut to 45 min. Your HRV, resting HR and sleep all look good, so this is about managing load rather than fatigue, but keep the easy days truly easy, because they have been drifting to 100-150 load.",
  "days": [
   {
    "day": "Mon",
@@ -43,31 +43,32 @@
   },
   {
    "day": "Fri",
-   "sport": "mtb",
-   "session": "Easy early spin before the heat",
-   "duration_min": 45,
+   "sport": "yoga",
+   "session": "Indoor recovery yoga (replaces easy spin)",
+   "duration_min": 40,
    "intensity": "easy",
-   "details": "45 min | Easy spin before Saturday's long ride | Z1-2, RPE 2-3\nRide early, before ~8 am, to beat the 37.6\u00b0C heat. The light drizzle (0.3 mm) is negligible. Use the trainer if trails are greasy.\nInclude 3 x 30 s high cadence (100+ rpm) in Z2. These are not hard efforts.\nTarget under ~40 Garmin load. Hydrate well through the day.",
+   "details": "40 min | Active recovery to bring ACWR down | Very easy, no cardio load\nIndoors. Showers (7.4 mm) and 37.7\u00b0C heat rule out a useful outdoor ride.\nFocus: hips, hamstrings, glutes, thoracic spine and calves, plus 5 min of slow breathing to finish.\nThis replaces the planned spin because the acute load is already 902 against an optimal range of 409-716.\nHydrate well and eat carbs at dinner ahead of Saturday's ride.",
    "fallback": ""
   },
   {
    "day": "Sat",
    "sport": "cycling",
-   "session": "Long Z2 road ride + afternoon Workout B",
-   "duration_min": 195,
+   "session": "Shortened Z2 road ride + afternoon Workout B (reduced)",
+   "duration_min": 145,
    "intensity": "moderate",
-   "details": "AM Long road ride: 150 min | Aerobic endurance | Z2, RPE 3-4\nStart ~9 am so the ride falls ~45 h after Thursday's squats\nSteady Z2 throughout. Take climbs seated at the top of Z2, no surges or segment chasing.\nFuel: 60-80 g carbs/h from the first 30 min, 500-750 ml fluid/h with electrolytes. Overcast 21-25\u00b0C, ideal conditions.\n\nAfternoon (6 h after the ride):\nWorkout B:\nWarm-up: 5 min easy row + glute activation + 2 ramp sets on leg press\nLeg Press 4x6 (loads as last planned Workout B, held since it was missed; 2 RIR)\nHip Thrust 3x8 (2 RIR)\nOne-arm Dumbbell Row 3x8/side\nCopenhagen Plank 3x20s/side\nDead Bug 3x8/side\nRest: 2-3 min between heavy sets, 60 s for trunk work\nObjective: Second heavy strength stimulus of the week, placed ~62 h before Tuesday's double so it doesn't blunt the key rides.",
-   "fallback": "If signals are poor: ride 90-120 min all Z2 and do Workout B at 2 sets per exercise with the same load, or skip it."
+   "details": "AM Road ride: 100 min | Aerobic endurance, shortened for high ACWR | Z2, RPE 3-4, HR capped at top of Z2\nStart ~9 am so the ride falls ~45 h after Thursday's squats.\nSteady Z2 throughout. Take climbs seated at the top of Z2, with no surges, segments or tempo.\nTarget under ~120 Garmin load.\nFuel: 60-80 g carbs/h from the first 30 min, 500-750 ml fluid/h with electrolytes.\nConditions are dry and partly cloudy, 20-24\u00b0C. Ideal.\n\nAfternoon (6 h after the ride):\nWorkout B:\nWarm-up: 5 min easy row + glute activation + 2 ramp sets on leg press\nLeg Press 2x6 (loads as last planned Workout B, no progression this week; 2-3 RIR)\nHip Thrust 2x8 (2-3 RIR)\nOne-arm Dumbbell Row 2x8/side\nCopenhagen Plank 2x20s/side\nDead Bug 2x8/side\nRest: 2-3 min between heavy sets, 60 s for trunk work\nObjective: Keep the second heavy strength stimulus at half the volume, placed ~62 h before Tuesday's double, so strength is maintained without adding to an already high load.",
+   "fallback": "If signals are poor (HRV well below 42 ms or RHR 5+ bpm above ~53): ride 75 min all Z1-2. Skip Workout B, or do only the row, Copenhagen plank and dead bug."
   },
   {
    "day": "Sun",
    "sport": "mtb",
-   "session": "Easy social MTB + mobility",
-   "duration_min": 75,
+   "session": "Short easy MTB + mobility",
+   "duration_min": 60,
    "intensity": "easy",
-   "details": "60 min | Easy recovery MTB | Z1-2, HR capped at top of Z2\nFlowing trails, no climbing efforts. If the group goes hard, ride your own pace.\nTarget under ~50 Garmin load\nFollow with 15 min yoga or mobility (hips, hamstrings, thoracic spine)",
+   "details": "45 min | Easy recovery MTB | Z1-2, RPE 2-3, HR capped at top of Z2\nRide solo or at the back of the group on flowing trails, seated on climbs, no efforts.\nDrizzle (0.2 mm) is negligible.\nTarget under ~40 Garmin load. Your recent easy rides drifted to 100-150, so cut the ride short if HR keeps rising.\nFollow with 15 min yoga or mobility (hips, hamstrings, thoracic spine).",
    "fallback": ""
   }
  ],
- "generated_at": "2026-11-29T15:56:14.777489+00:00"
+ "generated_at": "2026-12-03T10:26:15.761306+00:00",
+ "midweek_revision": true
 }

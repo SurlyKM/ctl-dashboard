@@ -9,7 +9,7 @@ Triggers (any one):
   - A planned session was missed (Mon to yesterday)
   - Substantial unplanned training was recorded
   - HRV status turned unbalanced/low since the plan was written
-  - Training readiness is below READINESS_FLOOR
+  - ACWR moved out of Garmin's optimal band (0.8-1.4) since the plan was written
   - Resting HR is RHR_RISE_BPM or more above its 14-day average
   - FORCE_REVIEW=1 (manual testing)
 
@@ -35,7 +35,7 @@ from generate_plan import (
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "docs" / "data"
 
-READINESS_FLOOR = 40          # absolute; a planned hard day rarely takes it this low
+ACWR_OPTIMAL = (0.8, 1.4)     # Garmin's optimal band for acute:chronic load
 RHR_RISE_BPM = 5              # last night vs 14-day average
 UNPLANNED_LOAD_MIN = 60       # ignore commutes and short spins
 HRV_WARNING = {"UNBALANCED", "LOW", "POOR"}
@@ -72,9 +72,16 @@ def find_triggers(current: dict, snapshot: dict, comp: dict,
     if hrv_now in HRV_WARNING and hrv_then not in HRV_WARNING:
         reasons.append(f"HRV status changed to {hrv_now.lower()} (was {hrv_then.lower() or 'unknown'} on Sunday)")
 
-    readiness = current.get("garmin_assessment", {}).get("training_readiness", {}).get("score")
-    if readiness is not None and readiness < READINESS_FLOOR:
-        reasons.append(f"training readiness {readiness} is below {READINESS_FLOOR}")
+    # Like HRV: fire when ACWR leaves the optimal band, not every run while
+    # it stays out. An older snapshot without acwr counts as in band.
+    def in_band(r):
+        return r is None or ACWR_OPTIMAL[0] <= round(r, 1) <= ACWR_OPTIMAL[1]
+    acwr_now = current.get("computed_assessment", {}).get("acwr")
+    acwr_then = snapshot.get("acwr")
+    if acwr_now is not None and not in_band(acwr_now) and in_band(acwr_then):
+        side = "above" if acwr_now > ACWR_OPTIMAL[1] else "below"
+        reasons.append(f"ACWR {acwr_now} is {side} the optimal {ACWR_OPTIMAL[0]}-{ACWR_OPTIMAL[1]} band "
+                       f"(was {acwr_then if acwr_then is not None else 'unknown'} when planned)")
 
     rhr, rhr_avg = rec.get("resting_hr_last"), rec.get("resting_hr_14d_avg")
     if rhr and rhr_avg and rhr - rhr_avg >= RHR_RISE_BPM:
@@ -110,7 +117,7 @@ def build_review_message(current: dict, plan: dict, snapshot: dict,
                          overrides: list[str] | None = None) -> str:
     today = _today_local()
     load = current.get("load", {})
-    tr = current.get("garmin_assessment", {}).get("training_readiness", {})
+    ca = current.get("computed_assessment", {})
     weather = current.get("weather_forecast", "")
 
     parts = [
@@ -123,8 +130,8 @@ def build_review_message(current: dict, plan: dict, snapshot: dict,
         "</revision_trigger>",
         "",
         "<since_plan_was_written note='context only; planned training moves these'>",
-        f"  When planned: TSB={snapshot.get('tsb')} readiness={snapshot.get('readiness_score')} HRV status={snapshot.get('hrv_status')}",
-        f"  Now: TSB={load.get('tsb')} readiness={tr.get('score')} HRV status={current.get('recovery', {}).get('hrv_status')}",
+        f"  When planned: TSB={snapshot.get('tsb')} ACWR={snapshot.get('acwr')} HRV status={snapshot.get('hrv_status')}",
+        f"  Now: TSB={load.get('tsb')} ACWR={ca.get('acwr')} HRV status={current.get('recovery', {}).get('hrv_status')}",
         "</since_plan_was_written>",
         "",
     ]
@@ -212,6 +219,7 @@ def main():
     snapshot.update({
         "override": overrides,
         "hrv_status": current.get("recovery", {}).get("hrv_status"),
+        "acwr": current.get("computed_assessment", {}).get("acwr"),
         "reviewed_week": plan["week_start"],
     })
     (DATA_DIR / "plan_snapshot.json").write_text(json.dumps(snapshot, indent=1))

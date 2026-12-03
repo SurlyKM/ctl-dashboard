@@ -1,18 +1,19 @@
-"""Pull activities and daily wellness from Garmin Connect.
+"""Pull activities and daily wellness from Garmin's official Personal API.
 
-Two data sources (hybrid):
+Everything comes from the Personal API (API key, exchanged for a 24h bearer
+token at the start of each run): activities, resting HR, stress, Body
+Battery, sleep, HRV, VO2 max, fitness age, and each recent activity's
+original FIT file.
 
-  1. Garmin Personal API (official, API key). Everything it covers:
-     activities, resting HR, stress, Body Battery, sleep, HRV, VO2 max,
-     fitness age. Auth: GARMIN_PERSONAL_API_KEY, exchanged for a 24h bearer
-     token at the start of each run.
+The FIT files are read for three values the activity list doesn't always
+carry: anaerobic training effect (documented session field), and Garmin's
+recovery time and primary benefit (undocumented message 140). Only those
+numbers are kept; the files themselves never touch disk.
 
-  2. garminconnect (unofficial, token login). ONLY for the three things the
-     Personal API does not expose: training readiness, training status and
-     load balance. Auth: GARMIN_TOKEN_B64 from scripts/setup_token.py.
-     FAIL SOFT: if this side breaks, those fields are left out (blank on
-     the dashboard), the rest of the sync still lands, and a Discord alert
-     fires once when it breaks and once when it recovers.
+Garmin's training readiness, training status and load balance are not in
+any official API. scripts/assessment.py works out acute load, ACWR, a
+28-day load split, recovery time and the readiness inputs from the data
+above instead. The old unofficial garminconnect login is gone.
 
 Privacy model: WHITELIST ONLY. Every field written to the repo is named
 explicitly below. Anything Garmin returns that is not whitelisted
@@ -28,16 +29,17 @@ Then compare against the live site data:
 """
 
 import argparse
-import base64
 import datetime as dt
 import getpass
 import io
 import json
 import os
 import sys
-import tarfile
+import time
+import zipfile
 from pathlib import Path
 
+import fitdecode
 from garmin_personal_api import (
     GarminPersonalApiClient,
     GarminPersonalApiError,
@@ -45,11 +47,15 @@ from garmin_personal_api import (
     resolve_api_key,
 )
 
+import assessment
+
 REPO_DATA_DIR = Path(__file__).resolve().parent.parent / "docs" / "data"
 
 LOOKBACK_DAYS = 200         # how much history to retain in activities.json / daily.json
 SYNC_DAYS = 7               # how far back each normal sync fetches
-STATUS_LOOKBACK_DAYS = 3    # readiness/status: walk back this many days to find data
+FIT_DAYS = 35               # read FIT files for activities this recent (28-day balance + margin)
+MAX_FIT_PER_RUN = 60        # bound one run's downloads; the rest are picked up next run
+FIT_DELAY_S = 0.5           # pause between FIT downloads
 VO2_LOOKBACK_DAYS = 28      # maxmet: days per request
 VO2_MAX_AGE_DAYS = 180      # maxmet: give up looking for a value older than this
 VO2_HISTORY_DAYS = 400      # how long to keep VO2 max history
@@ -113,8 +119,8 @@ def personal_api_client() -> GarminPersonalApiClient:
 def slim_activity(a: dict) -> dict:
     """Reduce a raw Garmin activity to whitelisted, non-identifying fields.
 
-    Field names are identical between the Personal API's activity search
-    and garminconnect's, so this is unchanged from the old sync.
+    anaerobic_te and te_label may be missing from the activity list; the
+    FIT file fills them in (see enrich_from_fit).
     """
     return {
         "id": a.get("activityId"),
@@ -130,6 +136,8 @@ def slim_activity(a: dict) -> dict:
         "calories": a.get("calories"),
         "training_load": a.get("activityTrainingLoad"),  # Garmin's EPOC-based load
         "aerobic_te": a.get("aerobicTrainingEffect"),
+        "anaerobic_te": a.get("anaerobicTrainingEffect"),
+        "te_label": a.get("trainingEffectLabel"),        # e.g. AEROBIC_BASE, TEMPO, SPEED
     }
 
 
@@ -159,6 +167,12 @@ def fetch_activities(api: GarminPersonalApiClient, existing: list[dict], full: b
 
     by_id = {a["id"]: a for a in existing}
     for a in fresh:
+        old = by_id.get(a["id"], {})
+        # Keep what earlier runs read from the FIT file, and don't let a
+        # blank in the activity list overwrite a value the FIT supplied
+        for k in FIT_KEYS:
+            if a.get(k) is None and old.get(k) is not None:
+                a[k] = old[k]
         by_id[a["id"]] = a
 
     cutoff = (today - dt.timedelta(days=LOOKBACK_DAYS)).isoformat()
@@ -295,125 +309,72 @@ def fetch_vo2_and_fitness_age(api: GarminPersonalApiClient) -> dict:
 
 
 # ===========================================================================
-# Source 2: garminconnect (readiness, training status, load balance only)
+# FIT files: anaerobic TE, recovery time, primary benefit
 # ===========================================================================
-def garminconnect_login():
-    """Token-only login, unchanged from the old sync. Returns a client.
-
-    Raises on any failure so the caller can fail soft.
-    """
-    from garminconnect import Garmin
-
-    tokenstore = Path(os.path.expanduser("~/.garminconnect"))
-    blob = os.environ.get("GARMIN_TOKEN_B64")
-    if blob:
-        tokenstore.mkdir(parents=True, exist_ok=True)
-        with tarfile.open(fileobj=io.BytesIO(base64.b64decode(blob)), mode="r:gz") as tar:
-            for member in tar.getmembers():
-                # Refuse path traversal; we only ever wrote flat filenames
-                if member.isfile() and "/" not in member.name and ".." not in member.name:
-                    tar.extract(member, tokenstore, filter="data")
-        print("garminconnect: token store restored from GARMIN_TOKEN_B64")
-    elif not tokenstore.exists():
-        raise RuntimeError("no GARMIN_TOKEN_B64 and no ~/.garminconnect token store")
-
-    client = Garmin()
-    client.login(str(tokenstore))
-    print("garminconnect: logged in")
-    return client
+FIT_KEYS = ("anaerobic_te", "te_label", "te_benefit", "recovery_time_min", "fit_checked")
 
 
-def _candidate_dates():
-    """Today, then back STATUS_LOOKBACK_DAYS days.
+def read_fit_metrics(zip_bytes: bytes) -> dict:
+    """Pull the few values we want from an activity's original FIT file.
 
-    Asking only for 'today' was why training status kept blanking: early
-    runs come before the watch has synced that day, and when travelling,
-    'today' in TIMEZONE can be a date Garmin has nothing for yet.
-    """
-    today = _today_local()
-    return [(today - dt.timedelta(days=i)).isoformat() for i in range(STATUS_LOOKBACK_DAYS)]
+    session (msg 18) field 137   anaerobic training effect /10 (documented)
+    msg 140 field 9              Garmin recovery time, minutes (undocumented)
+    msg 140 field 41             primary benefit code (undocumented)
 
-
-def fetch_garmin_assessment(client) -> dict:
-    """Training status, load balance and readiness via garminconnect.
-
-    Privacy: strips userId, deviceId, deviceName, imageURL and raw timestamps.
-    Only performance and recovery metrics are stored. Returns {} for any
-    block with no data in the lookback window.
+    Message 140 is reverse-engineered, so its fields are read by number.
+    Garmin has stripped undocumented messages from API files before; if
+    that happens again these come back as None and the rest still works.
     """
     out = {}
-
-    # --- training status + load balance (one call) ---
-    for day in _candidate_dates():
-        raw = client.get_training_status(day) or {}
-        status_map = (raw.get("mostRecentTrainingStatus") or {}).get("latestTrainingStatusData") or {}
-        balance_map = (raw.get("mostRecentTrainingLoadBalance") or {}).get("metricsTrainingLoadBalanceDTOMap") or {}
-        if not (status_map or balance_map):
-            continue
-        out["status_date"] = day
-        if status_map:
-            s = next(iter(status_map.values()))
-            out["training_status"] = s.get("trainingStatusFeedbackPhrase")
-            out["fitness_trend"] = s.get("fitnessTrend")
-        if balance_map:
-            b = next(iter(balance_map.values()))
-            out["load_aerobic_low"] = round(b.get("monthlyLoadAerobicLow") or 0)
-            out["load_aerobic_low_target"] = [b.get("monthlyLoadAerobicLowTargetMin"), b.get("monthlyLoadAerobicLowTargetMax")]
-            out["load_aerobic_high"] = round(b.get("monthlyLoadAerobicHigh") or 0)
-            out["load_aerobic_high_target"] = [b.get("monthlyLoadAerobicHighTargetMin"), b.get("monthlyLoadAerobicHighTargetMax")]
-            out["load_anaerobic"] = round(b.get("monthlyLoadAnaerobic") or 0)
-            out["load_anaerobic_target"] = [b.get("monthlyLoadAnaerobicTargetMin"), b.get("monthlyLoadAnaerobicTargetMax")]
-            out["load_balance_feedback"] = b.get("trainingBalanceFeedbackPhrase")
-        break
-
-    # --- training readiness ---
-    def _tr_feedback(code):
-        m = {"VERY_GOOD": "very good", "GOOD": "good", "MODERATE": "moderate",
-             "POOR": "poor", "VERY_POOR": "very poor"}
-        return m.get(code, (code or "").lower().replace("_", " "))
-
-    for day in _candidate_dates():
-        tr_list = client.get_training_readiness(day) or []
-        tr = tr_list[0] if tr_list else {}       # most recent entry first
-        if tr.get("score") is None:
-            continue
-        recovery_min = tr.get("recoveryTime") or 0
-        out["readiness_date"]             = day
-        out["readiness_score"]            = tr.get("score")
-        out["readiness_level"]            = (tr.get("level") or "").lower()
-        out["readiness_feedback"]         = (tr.get("feedbackShort") or "").lower().replace("_", " ")
-        out["readiness_recovery_hours"]   = round(recovery_min / 60) if recovery_min else None
-        out["readiness_hrv_factor"]       = _tr_feedback(tr.get("hrvFactorFeedback"))
-        out["readiness_acwr_factor"]      = _tr_feedback(tr.get("acwrFactorFeedback"))
-        out["readiness_sleep_factor"]     = _tr_feedback(tr.get("sleepScoreFactorFeedback"))
-        out["readiness_sleep_history"]    = _tr_feedback(tr.get("sleepHistoryFactorFeedback"))
-        out["readiness_stress_history"]   = _tr_feedback(tr.get("stressHistoryFactorFeedback"))
-        out["readiness_recovery_factor"]  = _tr_feedback(tr.get("recoveryTimeFactorFeedback"))
-        out["readiness_hrv_weekly_avg"]   = tr.get("hrvWeeklyAverage")
-        break
-
-    print(f"garminconnect: status {out.get('training_status')} ({out.get('status_date')}) | "
-          f"readiness {out.get('readiness_score')} ({out.get('readiness_date')})")
+    with zipfile.ZipFile(io.BytesIO(zip_bytes)) as zf:
+        names = [n for n in zf.namelist() if n.lower().endswith(".fit")]
+        if not names:
+            return out
+        fit = zf.read(names[0])
+    with fitdecode.FitReader(io.BytesIO(fit), check_crc=fitdecode.CrcCheck.WARN,
+                             error_handling=fitdecode.ErrorHandling.WARN) as reader:
+        for frame in reader:
+            if not isinstance(frame, fitdecode.FitDataMessage):
+                continue
+            fields = {f.def_num: f.raw_value for f in frame.fields
+                      if isinstance(f.raw_value, (int, float))}
+            if frame.global_mesg_num == 18 and "anaerobic_te" not in out and 137 in fields:
+                out["anaerobic_te"] = round(fields[137] / 10, 1)
+            elif frame.global_mesg_num == 140 and "recovery_time_min" not in out:
+                if 9 in fields:
+                    out["recovery_time_min"] = int(fields[9])
+                if fields.get(41):
+                    out["te_benefit"] = int(fields[41])
     return out
 
 
-def garminconnect_side() -> tuple[dict, str | None]:
-    """Run the whole garminconnect side, never raising.
+def enrich_from_fit(api: GarminPersonalApiClient, activities: list[dict]) -> None:
+    """Read FIT values for recent activities not yet checked. In place.
 
-    Returns (fields, error). error is None on success, or a short reason.
-    'No data in the lookback window' counts as a failure too, because
-    with a 3-day lookback that means something is wrong.
+    Each activity is downloaded once (fit_checked marks it). A failed
+    download is left unchecked and retried on the next run.
     """
-    try:
-        client = garminconnect_login()
-        fields = fetch_garmin_assessment(client)
-    except BaseException as e:      # SystemExit from library internals included
-        if isinstance(e, KeyboardInterrupt):
-            raise
-        return {}, f"{type(e).__name__}: {e}"[:300]
-    if not fields:
-        return {}, f"no readiness or training status in the last {STATUS_LOOKBACK_DAYS} days"
-    return fields, None
+    since = (_today_local() - dt.timedelta(days=FIT_DAYS)).isoformat()
+    todo = [a for a in activities
+            if (a.get("start") or "") >= since and not a.get("fit_checked") and a.get("id")]
+    todo.sort(key=lambda a: a["start"], reverse=True)          # newest first
+    done = 0
+    for a in todo[:MAX_FIT_PER_RUN]:
+        try:
+            fit = read_fit_metrics(api.download_activity(a["id"]))
+        except Exception as e:
+            print(f"FIT {a['id']}: {type(e).__name__}: {e}")
+            continue
+        for k, v in fit.items():
+            if a.get(k) is None:
+                a[k] = v
+        a["fit_checked"] = True
+        done += 1
+        time.sleep(FIT_DELAY_S)
+    left = len(todo) - done
+    rec = sum(1 for a in activities if a.get("recovery_time_min") is not None)
+    print(f"FIT files read: {done} ({left} left for next run) | "
+          f"activities with Garmin recovery time: {rec}")
 
 
 # ===========================================================================
@@ -434,30 +395,6 @@ def update_vo2_history(data_dir: Path, status: dict) -> dict:
     return history
 
 
-def alert_on_change(prev_ok, now_ok: bool, error: str | None):
-    """Discord alert only when garminconnect flips between working and
-    broken, so a dead login doesn't post six times a day. Only fires in
-    GitHub Actions, never during local testing."""
-    if os.environ.get("GITHUB_ACTIONS") != "true" or prev_ok == now_ok:
-        return
-    if prev_ok is None and now_ok:
-        return                      # first run under the new sync, nothing to report
-    try:
-        from notify_discord import send_alert
-        if now_ok:
-            send_alert("Garmin sync recovered",
-                       "garminconnect is working again. Readiness, training status "
-                       "and load balance are back on the dashboard.", ok=True)
-        else:
-            send_alert("Garmin sync: garminconnect failing",
-                       f"Readiness, training status and load balance are blank until "
-                       f"this is fixed. Everything else synced normally.\n\n`{error}`\n\n"
-                       f"If it's an auth error, re-run scripts/setup_token.py and update "
-                       f"the GARMIN_TOKEN_B64 secret.", ok=False)
-    except Exception as e:
-        print(f"Discord alert failed: {e}")
-
-
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--debug", action="store_true",
@@ -475,17 +412,19 @@ def main():
         p = data_dir / name
         return json.loads(p.read_text()) if p.exists() else default
 
-    # --- Personal API (required) ---
     with personal_api_client() as api:
         activities = fetch_activities(api, load("activities.json", []), args.backfill)
+        enrich_from_fit(api, activities)
         daily = fetch_daily(api, load("daily.json", {}), args.backfill)
         status = fetch_vo2_and_fitness_age(api)
 
-    # --- garminconnect (optional, fail soft) ---
-    gc_fields, gc_error = garminconnect_side()
-    if gc_error:
-        print(f"garminconnect FAILED (fields left blank): {gc_error}")
-    status.update(gc_fields)
+    history = update_vo2_history(data_dir, status)
+    # Rebuilt from scratch each run, so nothing from the old garminconnect
+    # sync (readiness score, training status, Garmin targets) lingers
+    status.update(assessment.compute(activities, daily, history))
+    print(f"Assessment: acute {status.get('acute_load')} chronic {status.get('chronic_load')} "
+          f"ACWR {status.get('acwr')} ({status.get('acwr_band')}) | "
+          f"recovery {status.get('recovery_hours')} h | HRV {status.get('hrv_status')}")
 
     if args.debug:
         print("\n--debug: nothing written. Summary:")
@@ -495,25 +434,12 @@ def main():
         print(f"  training_status: {json.dumps(status, indent=1)}")
         return
 
-    meta_prev = load("meta.json", {})
     (data_dir / "activities.json").write_text(json.dumps(activities, indent=1))
     (data_dir / "daily.json").write_text(json.dumps(daily, indent=1, sort_keys=True))
     (data_dir / "training_status.json").write_text(json.dumps(status, indent=1))
-    history = update_vo2_history(data_dir, status)
     (data_dir / "vo2_history.json").write_text(json.dumps(history, indent=1, sort_keys=True))
-
-    now_ok = gc_error is None
-    meta = {
-        "synced_at": dt.datetime.now(dt.timezone.utc).isoformat(),
-        "garminconnect_ok": now_ok,
-    }
-    if gc_error:
-        # Public repo: commit only the error type. The full message can hold
-        # request URLs containing your Garmin display name, so it goes only
-        # to the Actions log (above) and the private Discord alert.
-        meta["garminconnect_error"] = gc_error.split(":")[0]
+    meta = {"synced_at": dt.datetime.now(dt.timezone.utc).isoformat()}
     (data_dir / "meta.json").write_text(json.dumps(meta))
-    alert_on_change(meta_prev.get("garminconnect_ok"), now_ok, gc_error)
     print(f"Wrote outputs to {data_dir}")
 
 

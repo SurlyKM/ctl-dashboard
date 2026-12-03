@@ -11,9 +11,10 @@ Usage:
 What to expect:
   - activities and daily values should match apart from tiny float noise,
     and recent days Garmin has updated since the live sync ran.
-  - training_status: VO2 max and fitness age now come from the Personal API,
-    and readiness/status may come from an earlier day (status_date,
-    readiness_date), so small differences there are normal.
+  - training_status: VO2 max and fitness age should match. Readiness,
+    training status and Garmin's load balance targets are gone (they came
+    from the old garminconnect login); the new computed fields (acute_load,
+    acwr, load_*_pct, recovery_hours, ...) show as only in new.
 """
 
 import argparse

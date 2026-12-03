@@ -21,29 +21,6 @@ const INTENSITY_PILL = {
   hard:     ["Hard",     "var(--danger-bg)",  "var(--danger)"],
 };
 
-// Garmin sends codes like MAINTAINING_2; the suffix is stripped before lookup
-const STATUS_LABELS = {
-  PRODUCTIVE:      ["Productive",      "var(--fitness-bg)", "var(--fitness)"],
-  MAINTAINING:     ["Maintaining",     "var(--fitness-bg)", "var(--fitness)"],
-  RECOVERY:        ["Recovery",        "var(--line)",       "var(--muted)"],
-  RECOVERY_ACTIVE: ["Active recovery", "var(--line)",       "var(--muted)"],
-  UNPRODUCTIVE:    ["Unproductive",    "var(--danger-bg)",  "var(--danger)"],
-  OVERREACHING:    ["Overreaching",    "var(--danger-bg)",  "var(--danger)"],
-  DETRAINING:      ["Detraining",      "var(--warn-bg)",    "var(--fatigue)"],
-  PEAKING:         ["Peaking",         "var(--fitness-bg)", "var(--fitness)"],
-  STRAINED:        ["Strained",        "var(--danger-bg)",  "var(--danger)"],
-  NO_STATUS:       ["No status",       "var(--line)",       "var(--muted)"],
-};
-
-function statusLabel(code) {
-  if (!code) return null;
-  const key = String(code).toUpperCase();
-  const hit = STATUS_LABELS[key] || STATUS_LABELS[key.replace(/_\d+$/, "")];
-  if (hit) return hit;
-  const pretty = key.replace(/_\d+$/, "").replace(/_/g, " ").toLowerCase();
-  return [pretty.charAt(0).toUpperCase() + pretty.slice(1), "var(--line)", "var(--muted)"];
-}
-
 // "no-cache" revalidates with the ETag GitHub Pages sends, so an unchanged
 // 120 KB activities file costs a 304 instead of a full download on mobile.
 async function load(name) {
@@ -53,7 +30,7 @@ async function load(name) {
 }
 
 // Sync runs several times a day. Past this, something is probably broken
-// (expired Garmin token, failed workflow) and the page should say so.
+// (expired API key, failed workflow) and the page should say so.
 const STALE_HOURS = 12;
 
 function renderSynced(meta) {
@@ -111,117 +88,94 @@ function tsbZone(tsb) {
   return                ["Detraining",  "var(--line)",       "var(--muted)"];
 }
 
-function _factorColor(val) {
-  if (!val) return "var(--muted)";
-  if (val === "very good" || val === "good") return "var(--fitness)";
-  if (val === "moderate") return "var(--fatigue)";
-  return "var(--danger)";
+// Readiness inputs and load, computed by scripts/assessment.py from Garmin
+// data. Garmin's own readiness score and training status aren't available
+// from any official API, so the panel shows the inputs, not a score.
+const HRV_COLORS = {
+  BALANCED:   "var(--fitness)",
+  UNBALANCED: "var(--fatigue)",
+  LOW:        "var(--danger)",
+  POOR:       "var(--danger)",
+};
+const ACWR_COLORS = {
+  low:         "var(--fatigue)",
+  optimal:     "var(--fitness)",
+  high:        "var(--fatigue)",
+  "very high": "var(--danger)",
+};
+
+function _kvRow(label, value, color) {
+  return '<tr><td>' + label + '</td><td' + (color ? ' style="color:' + color + '"' : "") + '>' +
+    (value == null || value === "" ? "–" : value) + '</td></tr>';
 }
 
 function renderGarminStatus(ts) {
   const el = $("garmin-status");
   if (!el) return;
   if (!ts || !Object.keys(ts).length) {
-    el.innerHTML = '<span class="muted">No Garmin assessment synced yet</span>';
+    el.innerHTML = '<span class="muted">No readiness data synced yet</span>';
     return;
   }
-
-  const r = ts.readiness_score != null;
-  let readinessHtml = "";
-  if (r) {
-    const score = Math.max(0, Math.min(100, Number(ts.readiness_score) || 0));
-    const level = ts.readiness_level || "";
-    const feedback = (ts.readiness_feedback || "").replace(/_/g, " ");
-    const hours = ts.readiness_recovery_hours;
-    const levelColors = {
-      poor:     ["var(--danger-bg)", "var(--danger)"],
-      low:      ["var(--danger-bg)", "var(--danger)"],
-      moderate: ["var(--warn-bg)",   "var(--fatigue)"],
-      high:     ["var(--fitness-bg)","var(--fitness)"],
-      prime:    ["var(--fitness-bg)","var(--fitness)"],
-    };
-    const [pillBg, pillFg] = levelColors[level] || ["var(--line)", "var(--muted)"];
-    const factors = [
-      ["HRV",              ts.readiness_hrv_factor],
-      ["Recovery time",    ts.readiness_recovery_factor],
-      ["Sleep last night", ts.readiness_sleep_factor],
-      ["Sleep history",    ts.readiness_sleep_history],
-      ["Stress history",   ts.readiness_stress_history],
-      ["Training load (ACWR)", ts.readiness_acwr_factor],
-    ];
-    readinessHtml = '<div class="readiness-wrap">' +
-      '<div class="readiness-score-row">' +
-        '<div><div class="label">Readiness</div><div class="readiness-num">' + score + '</div></div>' +
-        '<div class="readiness-bar-wrap">' +
-          '<div class="readiness-bar-track" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + score + '" aria-label="Training readiness">' +
-            '<div class="readiness-bar-fill" style="width:' + score + '%;background:' + pillFg + '"></div>' +
-          '</div>' +
-          '<div class="readiness-bar-labels"><span>0</span><span>100</span></div>' +
-        '</div>' +
-      '</div>' +
-      (level ? '<div class="status-pill" style="background:' + pillBg + ';color:' + pillFg + '">' + esc(level) + '</div>' : "") +
-      (feedback ? '<div class="readiness-feedback">' + esc(feedback) +
-        (hours ? " · " + esc(hours) + " h recovery remaining" : "") + '</div>' : "") +
-      '<table class="garmin-kv">' +
-      factors.map(f =>
-        '<tr><td>' + f[0] + '</td><td style="color:' + _factorColor(f[1]) + '">' + esc(f[1] || "–") + '</td></tr>'
-      ).join("") +
-      '</table></div>';
-  }
-
-  const status = statusLabel(ts.training_status);
+  const hrv = ts.hrv_status ? String(ts.hrv_status).toUpperCase() : null;
+  const rec = ts.recovery_hours;
+  const range = Array.isArray(ts.acute_optimal_range) ? ts.acute_optimal_range : null;
   const trendMap = {
     1: ["declining", "var(--danger)"],
     2: ["stable",    "var(--fatigue)"],
     3: ["improving", "var(--fitness)"],
   };
-  const [trendLabel, trendColor] = trendMap[ts.fitness_trend] || ["–", "var(--muted)"];
+  const [trendLabel, trendColor] = trendMap[ts.fitness_trend] || [null, null];
+  const vo2Change = ts.vo2_change != null
+    ? (ts.vo2_change > 0 ? "+" : "") + ts.vo2_change + " over " + ts.vo2_change_days + " d" : null;
 
-  el.innerHTML = readinessHtml +
-    '<table class="garmin-kv' + (r ? " garmin-kv-sep" : "") + '">' +
-    (status ? '<tr><td>Training status</td><td style="color:' + status[2] + '">' + esc(status[0]) + '</td></tr>' : "") +
-    '<tr><td>Fitness trend</td><td style="color:' + trendColor + '">' + trendLabel + '</td></tr>' +
-    '</table>';
+  el.innerHTML =
+    '<table class="garmin-kv">' +
+      _kvRow("Recovery remaining", rec != null ? esc(rec) + " h" : null,
+             rec == null ? null : rec > 24 ? "var(--fatigue)" : "var(--fitness)") +
+      _kvRow("HRV status", hrv ? esc(hrv.toLowerCase()) : null, HRV_COLORS[hrv]) +
+      _kvRow("Sleep score last night", esc(ts.sleep_score_last ?? "")) +
+      _kvRow("Sleep score 3-night avg", esc(ts.sleep_score_3n_avg ?? "")) +
+      _kvRow("Stress 3-day avg", esc(ts.stress_3d_avg ?? "")) +
+    '</table>' +
+    '<table class="garmin-kv garmin-kv-sep">' +
+      _kvRow("Load ratio (ACWR)", ts.acwr != null
+               ? esc(ts.acwr.toFixed(2)) + (ts.acwr_band ? " · " + esc(ts.acwr_band) : "") : null,
+             ACWR_COLORS[ts.acwr_band]) +
+      _kvRow("Acute load", ts.acute_load != null
+               ? esc(ts.acute_load) + (range ? ' <span class="muted">(optimal ' + esc(range[0]) + "–" + esc(range[1]) + ")</span>" : "")
+               : null) +
+      _kvRow("Chronic load", esc(ts.chronic_load ?? "")) +
+      _kvRow("VO2 max trend", trendLabel ? esc(trendLabel) + (vo2Change ? ' <span class="muted">(' + esc(vo2Change) + ")</span>" : "") : null,
+             trendColor) +
+    '</table>' +
+    '<div class="readiness-feedback">Computed from Garmin data. Recovery time is Garmin\'s, from the latest activity.</div>';
 }
 
+// 28-day split of Garmin training load. No target ranges: Garmin's aren't
+// available, and made-up ones would look more certain than they are.
 function renderLoadBalance(ts) {
   const el = $("load-balance");
   if (!el) return;
-  const validTarget = t => Array.isArray(t) && t[0] != null && t[1] != null;
   const bands = [
-    { name: "Aerobic low",  sub: "zone 1-2",          actual: ts?.load_aerobic_low,  target: ts?.load_aerobic_low_target },
-    { name: "Aerobic high", sub: "tempo / threshold", actual: ts?.load_aerobic_high, target: ts?.load_aerobic_high_target },
-    { name: "Anaerobic",    sub: "hard efforts",      actual: ts?.load_anaerobic,    target: ts?.load_anaerobic_target },
-  ].filter(b => b.actual != null && validTarget(b.target));
+    { name: "Aerobic low",  sub: "zone 1-2",          load: ts?.load_aerobic_low,  pct: ts?.load_aerobic_low_pct },
+    { name: "Aerobic high", sub: "tempo / threshold", load: ts?.load_aerobic_high, pct: ts?.load_aerobic_high_pct },
+    { name: "Anaerobic",    sub: "hard efforts",      load: ts?.load_anaerobic,    pct: ts?.load_anaerobic_pct },
+  ].filter(b => b.load != null && b.pct != null);
 
   if (!bands.length) {
     el.innerHTML = '<span class="muted">No load balance data yet</span>';
     return;
   }
-  const max = Math.max(...bands.map(b => Math.max(b.actual, b.target[1] * 1.6))) || 1;
-  const pct = v => Math.max(0, Math.min(100, (v / max) * 100)).toFixed(1);
-
-  el.innerHTML = bands.map(b => {
-    const [tMin, tMax] = b.target;
-    const over = b.actual > tMax, under = b.actual < tMin;
-    const cls = over ? "bal-over" : under ? "bal-warn" : "bal-ok";
-    const dot = over ? "var(--danger)" : under ? "var(--fatigue)" : "var(--fitness)";
-    const hint = over ? (b.actual - tMax) + " above maximum" +
-        (b.actual >= tMax * 1.15 ? " (" + (b.actual / tMax).toFixed(1) + "×)" : "")
-      : under ? (tMin - b.actual) + " below minimum" : "within range";
-    return '<div class="balance-row">' +
+  el.innerHTML = bands.map(b =>
+    '<div class="balance-row">' +
       '<div class="balance-head">' +
-        '<span class="balance-name"><span class="dot-status" style="background:' + dot + '"></span>' +
-        b.name + ' <span class="balance-sub">(' + b.sub + ')</span></span>' +
-        '<span class="balance-nums">' + esc(b.actual) + " · target " + esc(tMin) + "–" + esc(tMax) + "</span>" +
+        '<span class="balance-name">' + b.name + ' <span class="balance-sub">(' + b.sub + ')</span></span>' +
+        '<span class="balance-nums">' + esc(b.load) + " · " + esc(b.pct) + "%</span>" +
       "</div>" +
-      '<div class="bar-track">' +
-        '<div class="bar-target" style="left:' + pct(tMin) + '%;width:' + pct(tMax - tMin) + '%"></div>' +
-        '<div class="bar-fill ' + cls + '" style="width:' + pct(b.actual) + '%"></div>' +
-      "</div>" +
-      '<div class="balance-hint">' + hint + "</div>" +
-      "</div>";
-  }).join("");
+      '<div class="bar-track"><div class="bar-fill bal-ok" style="width:' + Math.max(0, Math.min(100, b.pct)) + '%"></div></div>' +
+    "</div>"
+  ).join("") +
+  '<div class="balance-hint">Last 28 days, ' + esc(ts.load_balance_activities ?? 0) + " activities. No target ranges.</div>";
 }
 
 // Local-date helpers shared by both pages

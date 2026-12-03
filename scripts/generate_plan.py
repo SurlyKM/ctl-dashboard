@@ -40,12 +40,13 @@ week_override, when present, applies to this week only. It describes a temporary
 <intensity_distribution>
 Aim for roughly 80% of the week's training time at low intensity (zone 1-2). Count only the work portion of intervals as high intensity; warm-ups, recoveries and cool-downs are low. A session's intensity label describes its hardest part.
 
-Garmin's monthly load balance is a secondary input. When its feedback conflicts with this distribution, close the gap by choosing the type of the quality sessions you already have (for example, make one of them tempo or threshold), not by adding more hard sessions.
+The 28-day load split in computed_assessment (low aerobic, high aerobic, anaerobic) is a secondary input. It has no target ranges; read it against the distribution above. When it conflicts with this distribution, close the gap by choosing the type of the quality sessions you already have (for example, make one of them tempo or threshold), not by adding more hard sessions.
 </intensity_distribution>
 
 <load_and_fatigue>
 Load figures are Garmin training load (EPOC based), not TSS. Garmin undercounts long low-intensity rides, so absolute TSS-style thresholds don't transfer. Judge form relative to fitness instead: form_pct = TSB / CTL x 100, provided in the data.
-- form_pct below -30, Garmin status unproductive or overreaching, or readiness below 40: at most one quality session, reduce total volume by roughly 20-30%.
+- form_pct below -30, ACWR above 1.5, or recovery signals poor for several days: at most one quality session, reduce total volume by roughly 20-30%.
+- ACWR (acute:chronic load, computed from Garmin training load) uses Garmin's bands: below 0.8 low, 0.8-1.4 optimal, 1.5-1.9 high, 2.0+ very high. Keep the planned week's load inside acute_optimal_range where possible.
 - form_pct between -30 and -5: normal productive training.
 - form_pct above +15 for more than a few days: the athlete is fresh; this is a good week for quality, unless it is a planned taper.
 - Week-to-week load: avoid jumps of more than about 10% over the recent 4-week average, except when returning from a recovery week.
@@ -57,7 +58,7 @@ Load figures are Garmin training load (EPOC based), not TSS. Garmin undercounts 
 Read the signals together and weigh trends over single nights:
 - HRV: compare last night and the 7-day average to the athlete's baseline range. A 7-day average below baseline, or status unbalanced/low, means accumulated fatigue.
 - Resting HR: 5+ bpm above the 14-day average is a warning sign, especially alongside low HRV or poor sleep.
-- Readiness and sleep: supporting evidence, not decisive alone.
+- Sleep, 3-day stress and Garmin's remaining recovery hours: supporting evidence, not decisive alone. There is no overall readiness score; weigh the inputs yourself.
 The plan is written days ahead, so give every hard or key session a fallback: what to do instead if signals are poor that morning (for example, "ride the full duration in zone 2"). Leave fallback empty for easy and rest days.
 </recovery_signals>
 
@@ -225,47 +226,10 @@ def _avg(vals):
     return round(sum(vals) / len(vals), 1) if vals else None
 
 
-def _translate_status(raw: str | None) -> str:
-    """Convert Garmin internal training status codes to plain English."""
-    mapping = {
-        "PRODUCTIVE":       "productive — fitness is improving",
-        "MAINTAINING":      "maintaining — load is sustaining current fitness",
-        "MAINTAINING_1":    "maintaining — load is sustaining current fitness",
-        "MAINTAINING_2":    "maintaining — load is sustaining current fitness",
-        "PRODUCTIVE_1":     "productive — fitness is improving",
-        "PRODUCTIVE_2":     "productive — fitness is improving",
-        "RECOVERY_1":       "recovery — deliberately reduced load",
-        "RECOVERY_2":       "recovery — deliberately reduced load",
-        "RECOVERY":         "recovery — deliberately reduced load",
-        "RECOVERY_ACTIVE":  "active recovery",
-        "UNPRODUCTIVE_1":   "unproductive — training load not producing fitness gains",
-        "UNPRODUCTIVE_2":   "unproductive — training load not producing fitness gains",
-        "UNPRODUCTIVE_3":   "unproductive — high fatigue with no fitness improvement, reduce load",
-        "OVERREACHING":     "overreaching — dangerously high acute load, significant rest required",
-        "DETRAINING":       "detraining — insufficient load to maintain fitness",
-        "PEAKING":          "peaking — well-positioned for performance",
-    }
-    return mapping.get(raw or "", raw or "unknown")
-
-
 def _translate_trend(code: int | None) -> str:
-    """Convert Garmin fitness trend integer to plain English."""
+    """Convert the VO2 max trend code (assessment.py) to plain English."""
     mapping = {1: "declining", 2: "stable", 3: "improving"}
     return mapping.get(code, "unknown")  # type: ignore[arg-type]
-
-
-def _translate_feedback(raw: str | None) -> str:
-    """Convert Garmin load balance feedback codes to plain English."""
-    mapping = {
-        "AEROBIC_HIGH_SHORTAGE":   "aerobic high shortage — not enough tempo/threshold work, increase quality sessions",
-        "AEROBIC_LOW_SHORTAGE":    "aerobic low shortage — not enough easy volume, add zone 1-2 riding",
-        "ANAEROBIC_SHORTAGE":      "anaerobic shortage — not enough high-intensity work",
-        "AEROBIC_HIGH_EXCESS":     "aerobic high excess — too much tempo/threshold, reduce intensity",
-        "AEROBIC_LOW_EXCESS":      "aerobic low excess — too much easy volume",
-        "ANAEROBIC_EXCESS":        "anaerobic excess — too many hard efforts, reduce high-intensity work",
-        "BALANCED":                "balanced — load distribution is within target ranges",
-    }
-    return mapping.get(raw or "", raw or "unknown")
 
 
 def _resting_hr_trend(daily_items: list) -> str:
@@ -310,7 +274,7 @@ def build_summary(weather_dates: list[dt.date] | None = None) -> dict:
     daily      = json.loads((DATA_DIR / "daily.json").read_text())
     activities = json.loads((DATA_DIR / "activities.json").read_text())
     status_path = DATA_DIR / "training_status.json"
-    garmin_status = json.loads(status_path.read_text()) if status_path.exists() else {}
+    ts = json.loads(status_path.read_text()) if status_path.exists() else {}
     today = _today_local()
 
     days_sorted = sorted(daily.items())
@@ -374,28 +338,25 @@ def build_summary(weather_dates: list[dt.date] | None = None) -> dict:
             "resting_hr_14d_avg": _avg_n([v.get("resting_hr") for _, v in last14]),
             "resting_hr_trend":   _resting_hr_trend(last14),
         },
-        "garmin_assessment": {
-            "training_status":  _translate_status(garmin_status.get("training_status")),
-            "fitness_trend":    _translate_trend(garmin_status.get("fitness_trend")),
-            "training_readiness": {
-                "score":              garmin_status.get("readiness_score"),
-                "level":              garmin_status.get("readiness_level"),
-                "feedback":           garmin_status.get("readiness_feedback"),
-                "recovery_hours":     garmin_status.get("readiness_recovery_hours"),
-                "factors": {
-                    "hrv":            garmin_status.get("readiness_hrv_factor"),
-                    "acwr":           garmin_status.get("readiness_acwr_factor"),
-                    "stress_history": garmin_status.get("readiness_stress_history"),
-                    "sleep_history":  garmin_status.get("readiness_sleep_history"),
-                    "sleep_tonight":  garmin_status.get("readiness_sleep_factor"),
-                    "recovery_time":  garmin_status.get("readiness_recovery_factor"),
-                },
-            },
+        # Computed by scripts/assessment.py from Garmin data; not Garmin's own scores
+        "computed_assessment": {
+            "acute_load":          ts.get("acute_load"),
+            "chronic_load":        ts.get("chronic_load"),
+            "acwr":                ts.get("acwr"),
+            "acwr_band":           ts.get("acwr_band"),
+            "acute_optimal_range": ts.get("acute_optimal_range"),
+            "recovery_hours":      ts.get("recovery_hours"),
+            "recovery_from":       ts.get("recovery_from"),
+            "sleep_score_last":    ts.get("sleep_score_last"),
+            "sleep_score_3n_avg":  ts.get("sleep_score_3n_avg"),
+            "stress_3d_avg":       ts.get("stress_3d_avg"),
+            "vo2max":              ts.get("vo2max_generic") or ts.get("vo2max_cycling"),
+            "vo2_change":          ts.get("vo2_change"),
+            "vo2_change_days":     ts.get("vo2_change_days"),
+            "fitness_trend":       _translate_trend(ts.get("fitness_trend")),
             "load_balance": {
-                "aerobic_high": {"actual": garmin_status.get("load_aerobic_high"), "target": garmin_status.get("load_aerobic_high_target")},
-                "aerobic_low":  {"actual": garmin_status.get("load_aerobic_low"),  "target": garmin_status.get("load_aerobic_low_target")},
-                "anaerobic":    {"actual": garmin_status.get("load_anaerobic"),     "target": garmin_status.get("load_anaerobic_target")},
-                "feedback":     _translate_feedback(garmin_status.get("load_balance_feedback")),
+                zone: {"load": ts.get(f"load_{zone}"), "pct": ts.get(f"load_{zone}_pct")}
+                for zone in ("aerobic_low", "aerobic_high", "anaerobic")
             },
         },
     }
@@ -407,23 +368,9 @@ def build_summary(weather_dates: list[dt.date] | None = None) -> dict:
     return summary
 
 
-def _load_balance_with_gap(load_balance: dict) -> dict:
-    """Add gap field to each load balance zone for easier LLM reasoning."""
-    out = {}
-    for zone in ("aerobic_high", "aerobic_low", "anaerobic"):
-        entry = load_balance.get(zone, {})
-        actual = entry.get("actual")
-        target = entry.get("target") or [None, None]
-        if actual is not None and target[0] is not None:
-            if actual < target[0]:
-                gap = actual - target[0]   # negative = below min
-            elif actual > target[1]:
-                gap = actual - target[1]   # positive = above max
-            else:
-                gap = 0                    # within range
-            out[zone] = {"actual": actual, "target_min": target[0], "target_max": target[1], "gap": gap}
-    out["feedback"] = load_balance.get("feedback", "unknown")
-    return out
+def _range(r) -> str:
+    """[low, high] as 'low-high', or 'unknown'."""
+    return f"{r[0]}-{r[1]}" if isinstance(r, list) and len(r) == 2 and None not in r else "unknown"
 
 
 def _v(value, suffix: str = "") -> str:
@@ -476,12 +423,10 @@ def athlete_profile_xml(p: dict, overrides: list[str] | None) -> list[str]:
 
 
 def training_data_xml(summary: dict) -> list[str]:
-    """Load, recovery and Garmin blocks shared with the mid-week review."""
+    """Load, recovery and computed-assessment blocks shared with the mid-week review."""
     load = summary.get("load", {})
     rec = summary.get("recovery", {})
-    ga = summary.get("garmin_assessment", {})
-    tr = ga.get("training_readiness", {})
-    lb = _load_balance_with_gap(ga.get("load_balance", {}))
+    ca = summary.get("computed_assessment", {})
 
     parts = ["  <load scale='Garmin training load (EPOC based), not TSS'>",
              f"    <current ctl='{_v(load.get('ctl'))}' atl='{_v(load.get('atl'))}' tsb='{_v(load.get('tsb'))}' form_pct='{_v(load.get('form_pct'), '%')}' />",
@@ -508,23 +453,16 @@ def training_data_xml(summary: dict) -> list[str]:
         f"    <resting_hr last='{_v(rec.get('resting_hr_last'), ' bpm')}' avg_14d='{_v(rec.get('resting_hr_14d_avg'), ' bpm')}' trend='{_v(rec.get('resting_hr_trend'))}' />",
         f"    <sleep score_7d_avg='{_v(rec.get('sleep_score_7d_avg'))}' hours_7d_avg='{_v(rec.get('sleep_hours_7d_avg'))}' />",
         "  </recovery>",
-        "  <garmin_assessment>",
-        f"    <training_status>{_v(ga.get('training_status'))}</training_status>",
-        f"    <fitness_trend>{_v(ga.get('fitness_trend'))}</fitness_trend>",
+        "  <computed_assessment note='worked out from Garmin activity and wellness data; not Garmin scores'>",
+        f"    <acute_load acute='{_v(ca.get('acute_load'))}' chronic='{_v(ca.get('chronic_load'))}' acwr='{_v(ca.get('acwr'))}' band='{_v(ca.get('acwr_band'))}' acute_optimal_range='{_range(ca.get('acute_optimal_range'))}' />",
+        f"    <recovery remaining_hours='{_v(ca.get('recovery_hours'))}' from_activity='{_v(ca.get('recovery_from'))}' source='Garmin recovery time from the activity file' />",
+        f"    <sleep_and_stress sleep_score_last='{_v(ca.get('sleep_score_last'))}' sleep_score_3n_avg='{_v(ca.get('sleep_score_3n_avg'))}' stress_3d_avg='{_v(ca.get('stress_3d_avg'))}' />",
+        f"    <vo2max value='{_v(ca.get('vo2max'))}' change='{_v(ca.get('vo2_change'))}' over_days='{_v(ca.get('vo2_change_days'))}' trend='{_v(ca.get('fitness_trend'))}' />",
+        "    <load_balance period='last 28 days' note='no target ranges available'>",
     ]
-    if tr.get("score") is not None:
-        parts.append(f"    <readiness score='{tr.get('score')}' level='{_v(tr.get('level'))}' recovery_hours='{_v(tr.get('recovery_hours'))}'>")
-        for fname, fval in (tr.get("factors") or {}).items():
-            parts.append(f"      <factor name='{fname}'>{_v(fval)}</factor>")
-        parts.append("    </readiness>")
-    parts.append("    <load_balance period='last 4 weeks'>")
-    for zone, data in lb.items():
-        if zone == "feedback":
-            parts.append(f"      <feedback>{data}</feedback>")
-        else:
-            parts.append(f"      <{zone} actual='{data['actual']}' target_min='{data['target_min']}' target_max='{data['target_max']}' gap='{data['gap']}' />")
-    parts.append("    </load_balance>")
-    parts.append("  </garmin_assessment>")
+    for zone, d in (ca.get("load_balance") or {}).items():
+        parts.append(f"      <{zone} load='{_v(d.get('load'))}' pct='{_v(d.get('pct'), '%')}' />")
+    parts += ["    </load_balance>", "  </computed_assessment>"]
     return parts
 
 
@@ -636,13 +574,13 @@ def main():
     # Snapshot of the state the plan was written against, for the mid-week review
     cur = summary.get("load", {})
     rec = summary.get("recovery", {})
-    readiness = summary.get("garmin_assessment", {}).get("training_readiness", {})
+    ca = summary.get("computed_assessment", {})
     snapshot = {
         "tsb": cur.get("tsb"),
         "ctl": cur.get("ctl"),
         "atl": cur.get("atl"),
-        "readiness_score": readiness.get("score"),
-        "readiness_level": readiness.get("level"),
+        "acwr": ca.get("acwr"),
+        "acwr_band": ca.get("acwr_band"),
         "hrv_status": rec.get("hrv_status"),
         "resting_hr_14d_avg": rec.get("resting_hr_14d_avg"),
         "override": overrides,

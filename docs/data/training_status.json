@@ -1,7 +1,31 @@
 {
- "vo2max_generic": 56.4,
- "vo2max_cycling": 56.4,
+ "vo2max_generic": 57.6,
+ "vo2max_cycling": 57.6,
  "fitness_age": 33,
- "vo2max_generic_date": "2026-12-02",
- "vo2max_cycling_date": "2026-12-02"
+ "vo2max_generic_date": "2026-12-03",
+ "vo2max_cycling_date": "2026-12-03",
+ "assessment_source": "computed",
+ "assessment_at": "2026-12-03T21:15",
+ "acute_load": 902,
+ "chronic_load": 512,
+ "acwr": 1.76,
+ "acwr_band": "high",
+ "acute_optimal_range": [
+  409,
+  716
+ ],
+ "load_aerobic_low": 927,
+ "load_aerobic_high": 364,
+ "load_anaerobic": 1142,
+ "load_aerobic_low_pct": 38,
+ "load_aerobic_high_pct": 15,
+ "load_anaerobic_pct": 47,
+ "load_balance_activities": 30,
+ "load_balance_days": 28,
+ "recovery_hours": 28,
+ "recovery_from": "2026-12-03",
+ "sleep_score_last": 80,
+ "sleep_score_3n_avg": 82.7,
+ "stress_3d_avg": 24.3,
+ "hrv_status": "BALANCED"
 }

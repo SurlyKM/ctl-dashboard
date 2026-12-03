@@ -1,22 +1,5 @@
 [
  {
-  "id": 22896445691,
-  "type": "gravel_cycling",
-  "start": "2026-05-16 10:08:24",
-  "duration_s": 17652.734375,
-  "distance_m": 83584.3515625,
-  "elev_gain_m": 1390.0,
-  "avg_hr": 135.0,
-  "max_hr": 182.0,
-  "avg_power": null,
-  "norm_power": null,
-  "calories": 2386.0,
-  "training_load": 163.04954528808594,
-  "aerobic_te": 3.4000000953674316,
-  "load": 163.0,
-  "sport": "cycling"
- },
- {
   "id": 22906542517,
   "type": "road_biking",
   "start": "2026-05-17 06:49:35",
@@ -4434,7 +4417,10 @@
   "training_load": 0.9985809326171875,
   "aerobic_te": 0.0,
   "load": 1.0,
-  "sport": "walk_hike"
+  "sport": "walk_hike",
+  "recovery_time_min": 0,
+  "anaerobic_te": 0.0,
+  "fit_checked": true
  },
  {
   "id": 24904752156,
@@ -4451,7 +4437,11 @@
   "training_load": 3.65869140625,
   "aerobic_te": 0.20000000298023224,
   "load": 3.7,
-  "sport": "walk_hike"
+  "sport": "walk_hike",
+  "recovery_time_min": 0,
+  "te_benefit": 1,
+  "anaerobic_te": 0.0,
+  "fit_checked": true
  },
  {
   "id": 24922704221,
@@ -4468,7 +4458,10 @@
   "training_load": 1.14111328125,
   "aerobic_te": 0.0,
   "load": 1.1,
-  "sport": "yoga"
+  "sport": "yoga",
+  "recovery_time_min": 0,
+  "anaerobic_te": 0.0,
+  "fit_checked": true
  },
  {
   "id": 24923386778,
@@ -4485,7 +4478,11 @@
   "training_load": 2.3555145263671875,
   "aerobic_te": 0.10000000149011612,
   "load": 2.4,
-  "sport": "walk_hike"
+  "sport": "walk_hike",
+  "recovery_time_min": 0,
+  "te_benefit": 1,
+  "anaerobic_te": 0.0,
+  "fit_checked": true
  },
  {
   "id": 24932754086,
@@ -4502,7 +4499,11 @@
   "training_load": 3.2084503173828125,
   "aerobic_te": 0.20000000298023224,
   "load": 3.2,
-  "sport": "walk_hike"
+  "sport": "walk_hike",
+  "recovery_time_min": 0,
+  "te_benefit": 1,
+  "anaerobic_te": 0.0,
+  "fit_checked": true
  },
  {
   "id": 24941832366,
@@ -4519,7 +4520,11 @@
   "training_load": 3.3036041259765625,
   "aerobic_te": 0.20000000298023224,
   "load": 3.3,
-  "sport": "walk_hike"
+  "sport": "walk_hike",
+  "recovery_time_min": 0,
+  "te_benefit": 1,
+  "anaerobic_te": 0.0,
+  "fit_checked": true
  },
  {
   "id": 24953899541,
@@ -4536,7 +4541,11 @@
   "training_load": 5.4027099609375,
   "aerobic_te": 0.4000000059604645,
   "load": 5.4,
-  "sport": "walk_hike"
+  "sport": "walk_hike",
+  "recovery_time_min": 0,
+  "te_benefit": 1,
+  "anaerobic_te": 0.0,
+  "fit_checked": true
  },
  {
   "id": 24967731667,
@@ -4553,7 +4562,11 @@
   "training_load": 5.8148956298828125,
   "aerobic_te": 0.4000000059604645,
   "load": 5.8,
-  "sport": "walk_hike"
+  "sport": "walk_hike",
+  "recovery_time_min": 0,
+  "te_benefit": 1,
+  "anaerobic_te": 0.0,
+  "fit_checked": true
  },
  {
   "id": 24979642670,
@@ -4570,7 +4583,11 @@
   "training_load": 5.2324981689453125,
   "aerobic_te": 0.4000000059604645,
   "load": 5.2,
-  "sport": "walk_hike"
+  "sport": "walk_hike",
+  "recovery_time_min": 0,
+  "te_benefit": 1,
+  "anaerobic_te": 0.0,
+  "fit_checked": true
  },
  {
   "id": 24990342356,
@@ -4587,7 +4604,11 @@
   "training_load": 7.33404541015625,
   "aerobic_te": 0.6000000238418579,
   "load": 7.3,
-  "sport": "walk_hike"
+  "sport": "walk_hike",
+  "recovery_time_min": 0,
+  "te_benefit": 1,
+  "anaerobic_te": 0.0,
+  "fit_checked": true
  },
  {
   "id": 25002990615,
@@ -4604,7 +4625,11 @@
   "training_load": 85.57852172851562,
   "aerobic_te": 2.299999952316284,
   "load": 85.6,
-  "sport": "mtb"
+  "sport": "mtb",
+  "recovery_time_min": 2014,
+  "te_benefit": 7,
+  "anaerobic_te": 2.4,
+  "fit_checked": true
  },
  {
   "id": 25014092646,
@@ -4621,7 +4646,11 @@
   "training_load": 334.9500427246094,
   "aerobic_te": 3.5,
   "load": 335.0,
-  "sport": "mtb"
+  "sport": "mtb",
+  "recovery_time_min": 5760,
+  "te_benefit": 7,
+  "anaerobic_te": 4.5,
+  "fit_checked": true
  },
  {
   "id": 25023346880,
@@ -4638,7 +4667,11 @@
   "training_load": 177.4291229248047,
   "aerobic_te": 3.0,
   "load": 177.4,
-  "sport": "mtb"
+  "sport": "mtb",
+  "recovery_time_min": 5760,
+  "te_benefit": 7,
+  "anaerobic_te": 3.3,
+  "fit_checked": true
  },
  {
   "id": 25038565415,
@@ -4655,7 +4688,10 @@
   "training_load": 0.009735107421875,
   "aerobic_te": 0.0,
   "load": 0.0,
-  "sport": "yoga"
+  "sport": "yoga",
+  "recovery_time_min": 3770,
+  "anaerobic_te": 0.0,
+  "fit_checked": true
  },
  {
   "id": 25046875288,
@@ -4672,7 +4708,11 @@
   "training_load": 135.07810974121094,
   "aerobic_te": 2.5999999046325684,
   "load": 135.1,
-  "sport": "cycling"
+  "sport": "cycling",
+  "recovery_time_min": 4704,
+  "te_benefit": 7,
+  "anaerobic_te": 3.1,
+  "fit_checked": true
  },
  {
   "id": 25057533919,
@@ -4689,7 +4729,11 @@
   "training_load": 91.02130126953125,
   "aerobic_te": 2.4000000953674316,
   "load": 91.0,
-  "sport": "cycling"
+  "sport": "cycling",
+  "recovery_time_min": 3621,
+  "te_benefit": 7,
+  "anaerobic_te": 2.5,
+  "fit_checked": true
  },
  {
   "id": 25071216806,
@@ -4706,7 +4750,10 @@
   "training_load": 0.47308349609375,
   "aerobic_te": 0.0,
   "load": 0.5,
-  "sport": "cycling"
+  "sport": "cycling",
+  "recovery_time_min": 1649,
+  "anaerobic_te": 0.0,
+  "fit_checked": true
  },
  {
   "id": 25082658119,
@@ -4723,7 +4770,10 @@
   "training_load": 0.2898712158203125,
   "aerobic_te": 0.0,
   "load": 0.3,
-  "sport": "cycling"
+  "sport": "cycling",
+  "recovery_time_min": 0,
+  "anaerobic_te": 0.0,
+  "fit_checked": true
  },
  {
   "id": 25092378692,
@@ -4740,7 +4790,11 @@
   "training_load": 13.654937744140625,
   "aerobic_te": 1.100000023841858,
   "load": 13.7,
-  "sport": "walk_hike"
+  "sport": "walk_hike",
+  "recovery_time_min": 62,
+  "te_benefit": 1,
+  "anaerobic_te": 0.0,
+  "fit_checked": true
  },
  {
   "id": 25103505862,
@@ -4757,7 +4811,11 @@
   "training_load": 5.5452117919921875,
   "aerobic_te": 0.4000000059604645,
   "load": 5.5,
-  "sport": "walk_hike"
+  "sport": "walk_hike",
+  "recovery_time_min": 0,
+  "te_benefit": 1,
+  "anaerobic_te": 0.0,
+  "fit_checked": true
  },
  {
   "id": 25112956553,
@@ -4774,7 +4832,11 @@
   "training_load": 109.0054931640625,
   "aerobic_te": 2.5999999046325684,
   "load": 109.0,
-  "sport": "mtb"
+  "sport": "mtb",
+  "recovery_time_min": 2397,
+  "te_benefit": 7,
+  "anaerobic_te": 2.8,
+  "fit_checked": true
  },
  {
   "id": 25115188479,
@@ -4791,7 +4853,11 @@
   "training_load": 26.332809448242188,
   "aerobic_te": 1.399999976158142,
   "load": 26.3,
-  "sport": "swim"
+  "sport": "swim",
+  "recovery_time_min": 2067,
+  "te_benefit": 1,
+  "anaerobic_te": 0.8,
+  "fit_checked": true
  },
  {
   "id": 25125624661,
@@ -4808,7 +4874,10 @@
   "training_load": 6.079132080078125,
   "aerobic_te": 0.20000000298023224,
   "load": 6.1,
-  "sport": "yoga"
+  "sport": "yoga",
+  "recovery_time_min": 781,
+  "anaerobic_te": 0.3,
+  "fit_checked": true
  },
  {
   "id": 25133541295,
@@ -4825,7 +4894,11 @@
   "training_load": 17.924087524414062,
   "aerobic_te": 1.5,
   "load": 17.9,
-  "sport": "walk_hike"
+  "sport": "walk_hike",
+  "recovery_time_min": 302,
+  "te_benefit": 1,
+  "anaerobic_te": 0.0,
+  "fit_checked": true
  },
  {
   "id": 25146906363,
@@ -4842,7 +4915,11 @@
   "training_load": 3.957733154296875,
   "aerobic_te": 0.30000001192092896,
   "load": 4.0,
-  "sport": "walk_hike"
+  "sport": "walk_hike",
+  "recovery_time_min": 0,
+  "te_benefit": 1,
+  "anaerobic_te": 0.0,
+  "fit_checked": true
  },
  {
   "id": 25167728597,
@@ -4859,7 +4936,11 @@
   "training_load": 1.86749267578125,
   "aerobic_te": 0.10000000149011612,
   "load": 1.9,
-  "sport": "walk_hike"
+  "sport": "walk_hike",
+  "recovery_time_min": 0,
+  "te_benefit": 1,
+  "anaerobic_te": 0.0,
+  "fit_checked": true
  },
  {
   "id": 25168994830,
@@ -4876,7 +4957,11 @@
   "training_load": 157.16128540039062,
   "aerobic_te": 3.799999952316284,
   "load": 157.2,
-  "sport": "mtb"
+  "sport": "mtb",
+  "recovery_time_min": 1872,
+  "te_benefit": 3,
+  "anaerobic_te": 2.3,
+  "fit_checked": true
  },
  {
   "id": 25181512650,
@@ -4893,7 +4978,11 @@
   "training_load": 194.7528076171875,
   "aerobic_te": 3.4000000953674316,
   "load": 194.8,
-  "sport": "mtb"
+  "sport": "mtb",
+  "recovery_time_min": 3378,
+  "te_benefit": 7,
+  "anaerobic_te": 3.4,
+  "fit_checked": true
  },
  {
   "id": 25192304098,
@@ -4910,7 +4999,11 @@
   "training_load": 115.36296081542969,
   "aerobic_te": 2.700000047683716,
   "load": 115.4,
-  "sport": "mtb"
+  "sport": "mtb",
+  "recovery_time_min": 3154,
+  "te_benefit": 7,
+  "anaerobic_te": 2.7,
+  "fit_checked": true
  },
  {
   "id": 25203691567,
@@ -4926,6 +5019,10 @@
   "calories": 13.0,
   "training_load": 0.649169921875,
   "aerobic_te": 0.0,
+  "anaerobic_te": 0.0,
+  "te_label": "UNKNOWN",
+  "recovery_time_min": 1557,
+  "fit_checked": true,
   "load": 0.6,
   "sport": "cycling"
  },
@@ -4943,6 +5040,11 @@
   "calories": 690.0,
   "training_load": 123.72918701171875,
   "aerobic_te": 3.0999999046325684,
+  "anaerobic_te": 2.5,
+  "te_label": "SPEED",
+  "recovery_time_min": 2013,
+  "te_benefit": 7,
+  "fit_checked": true,
   "load": 123.7,
   "sport": "mtb"
  },
@@ -4960,6 +5062,11 @@
   "calories": 728.0,
   "training_load": 144.32298278808594,
   "aerobic_te": 3.0,
+  "anaerobic_te": 3.0,
+  "te_label": "SPEED",
+  "recovery_time_min": 2922,
+  "te_benefit": 7,
+  "fit_checked": true,
   "load": 144.3,
   "sport": "mtb"
  },
@@ -4977,6 +5084,11 @@
   "calories": 837.0,
   "training_load": 97.72386169433594,
   "aerobic_te": 2.5,
+  "anaerobic_te": 2.4000000953674316,
+  "te_label": "SPEED",
+  "recovery_time_min": 2206,
+  "te_benefit": 7,
+  "fit_checked": true,
   "load": 97.7,
   "sport": "mtb"
  },
@@ -4994,6 +5106,11 @@
   "calories": 772.0,
   "training_load": 153.98158264160156,
   "aerobic_te": 2.9000000953674316,
+  "anaerobic_te": 3.0999999046325684,
+  "te_label": "SPEED",
+  "recovery_time_min": 3528,
+  "te_benefit": 7,
+  "fit_checked": true,
   "load": 154.0,
   "sport": "mtb"
  },
@@ -5011,6 +5128,11 @@
   "calories": 815.0,
   "training_load": 86.29925537109375,
   "aerobic_te": 2.700000047683716,
+  "anaerobic_te": 2.0,
+  "te_label": "AEROBIC_BASE",
+  "recovery_time_min": 2675,
+  "te_benefit": 2,
+  "fit_checked": true,
   "load": 86.3,
   "sport": "cycling"
  },
@@ -5028,6 +5150,11 @@
   "calories": 533.0,
   "training_load": 110.78218078613281,
   "aerobic_te": 2.5,
+  "anaerobic_te": 2.700000047683716,
+  "te_label": "SPEED",
+  "recovery_time_min": 4423,
+  "te_benefit": 7,
+  "fit_checked": true,
   "load": 110.8,
   "sport": "mtb"
  },
@@ -5045,6 +5172,11 @@
   "calories": 671.0,
   "training_load": 82.74369812011719,
   "aerobic_te": 2.5999999046325684,
+  "anaerobic_te": 2.0999999046325684,
+  "te_label": "AEROBIC_BASE",
+  "recovery_time_min": 3415,
+  "te_benefit": 2,
+  "fit_checked": true,
   "load": 82.7,
   "sport": "cycling"
  },
@@ -5062,7 +5194,34 @@
   "calories": 215.0,
   "training_load": 21.002334594726562,
   "aerobic_te": 1.600000023841858,
+  "anaerobic_te": 0.0,
+  "te_label": "RECOVERY",
+  "recovery_time_min": 2976,
+  "te_benefit": 1,
+  "fit_checked": true,
   "load": 21.0,
   "sport": "swim"
+ },
+ {
+  "id": 25275847144,
+  "type": "indoor_cycling",
+  "start": "2026-12-03 17:33:32",
+  "duration_s": 2446.23095703125,
+  "distance_m": 0.0,
+  "elev_gain_m": null,
+  "avg_hr": 154.0,
+  "max_hr": 176.0,
+  "avg_power": 202.0,
+  "norm_power": 236.0,
+  "calories": 554.0,
+  "training_load": 127.11585998535156,
+  "aerobic_te": 3.299999952316284,
+  "anaerobic_te": 1.5,
+  "te_label": "AEROBIC_BASE",
+  "recovery_time_min": 1872,
+  "te_benefit": 2,
+  "fit_checked": true,
+  "load": 127.1,
+  "sport": "cycling"
  }
 ]

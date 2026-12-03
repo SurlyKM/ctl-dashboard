@@ -2,10 +2,13 @@ name: Mid-week plan review
 
 on:
   schedule:
-    # Wednesday 8pm local, after the day's training is synced. The cron is
-    # evaluated in the timezone below, so this is local time, not UTC.
-    # (Was "0 10", which with the timezone key ran at 10am Wednesday.)
-    - cron: "0 13 * * 3"
+    # Wednesday evening local time, after the day's training is synced.
+    # GitHub delays scheduled runs when busy (worst on the hour) and drops
+    # some, so try three times at odd minutes: 7:07pm, 9:07pm, 11:07pm. Only
+    # the first run that finds a reason revises the plan (reviewed_week guard
+    # in midweek_review.py); later runs skip. A run that slips past midnight
+    # still works: Thursday stays revisable until midday.
+    - cron: "7 19,21,23 * * 3"
       timezone: "Australia/Sydney"
   workflow_dispatch: {}
 

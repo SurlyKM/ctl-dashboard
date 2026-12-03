@@ -39,9 +39,20 @@ DATA_DIR = Path(__file__).resolve().parent.parent / "docs" / "data"
 ACWR_HIGH = 1.5               # Garmin's 'high' band starts here
 ACWR_VERY_HIGH = 2.0          # Garmin's 'very high'; enough on its own
 FORM_PCT_FLOOR = -30          # same line the coaching rules use
+TODAY_DONE_HOUR = 12          # local hour after which today's training counts as done
 RHR_RISE_BPM = 5              # last night vs 14-day average
 UNPLANNED_LOAD_MIN = 60       # ignore commutes and short spins
 HRV_WARNING = {"UNBALANCED", "LOW", "POOR"}
+
+
+def _now_hour_local() -> int:
+    """Current hour in TIMEZONE (same zone _today_local uses)."""
+    try:
+        import zoneinfo
+        tz = zoneinfo.ZoneInfo(os.environ.get("TIMEZONE") or "Australia/Sydney")
+        return dt.datetime.now(tz).hour
+    except Exception:
+        return dt.datetime.now().hour
 
 
 def load_sunday_snapshot() -> dict:
@@ -182,9 +193,16 @@ def main():
         print(f"Plan on file is for {plan['week_start']}, not this week — skipping")
         return
 
-    # Runs in the evening, so today counts as done
-    days_fixed = min(7, (today - week_start).days + 1)
-    remaining = [today + dt.timedelta(days=i) for i in range(1, (week_end - today).days + 1)]
+    # Scheduled for Wednesday evening, but GitHub can start it hours late, in
+    # the small hours of Thursday. Only count today as done once it's
+    # afternoon; before that, today's session hasn't happened and can still
+    # be revised.
+    today_done = _now_hour_local() >= TODAY_DONE_HOUR
+    days_fixed = min(7, (today - week_start).days + (1 if today_done else 0))
+    first = 1 if today_done else 0
+    remaining = [today + dt.timedelta(days=i) for i in range(first, (week_end - today).days + 1)]
+    print(f"Today ({today.strftime('%A')}) counted as {'done' if today_done else 'still to come'}; "
+          f"days 1-{days_fixed} fixed")
 
     current = build_summary(remaining)
     activities = json.loads((DATA_DIR / "activities.json").read_text())

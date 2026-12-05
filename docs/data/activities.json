@@ -5194,5 +5194,27 @@
   "fit_checked": true,
   "load": 72.7,
   "sport": "mtb"
+ },
+ {
+  "id": 25296710551,
+  "type": "mountain_biking",
+  "start": "2026-12-05 06:44:52",
+  "duration_s": 20142.921875,
+  "distance_m": 92068.5234375,
+  "elev_gain_m": 2230.0,
+  "avg_hr": 120.0,
+  "max_hr": 185.0,
+  "avg_power": null,
+  "norm_power": null,
+  "calories": 2480.0,
+  "training_load": 151.295166015625,
+  "aerobic_te": 2.5,
+  "anaerobic_te": 3.200000047683716,
+  "te_label": "SPEED",
+  "recovery_time_min": 3244,
+  "te_benefit": 7,
+  "fit_checked": true,
+  "load": 151.3,
+  "sport": "mtb"
  }
 ]

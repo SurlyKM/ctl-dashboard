@@ -1,74 +1,73 @@
 {
- "week_start": "2026-11-30",
+ "week_start": "2026-12-07",
  "training_phase": "Build",
- "weekly_objective": "Absorb the two quality days and Wednesday's unplanned ride by keeping the rest of the week easy and shorter, so ACWR heads back toward the optimal band while the second strength session is kept at reduced volume.",
- "quality_sessions": 2,
- "coach_says": "Wednesday's extra ride, on top of Tuesday's double and Thursday's threshold, pushed your acute:chronic load to 1.76, well above the 0.8-1.4 band, so the rest of the week gets lighter. Friday becomes indoor yoga because of the showers, the heat and the load. Saturday's long ride drops to about 100 min of Z2 with a 2-set Workout B, and Sunday's MTB is cut to 45 min. Your HRV, resting HR and sleep all look good, so this is about managing load rather than fatigue, but keep the easy days truly easy, because they have been drifting to 100-150 load.",
+ "weekly_objective": "Absorb a third, controlled build week by keeping total load near the 4-week average while shifting hard work from anaerobic surges toward tempo, then recover next week.",
+ "quality_sessions": 3,
+ "coach_says": "This is the last build week before next week's recovery week, so load comes down from last week's 13.7 h to about 9-10 h, close to your 4-week average. The hard work moves toward tempo (Tuesday AM hills, Saturday's long ride) because 46% of your last 28 days was anaerobic and only 12% high-aerobic. ACWR is 1.17, HRV is above baseline and resting HR is steady, so nothing argues for backing off, but keep Wednesday, Friday and Sunday genuinely easy, and use the fallbacks if HRV dips or resting HR jumps 5+ bpm.",
  "days": [
   {
    "day": "Mon",
-   "sport": "mtb",
-   "session": "Easy MTB spin (after work)",
-   "duration_min": 45,
+   "sport": "swim",
+   "session": "Easy recovery swim (lunch)",
+   "duration_min": 30,
    "intensity": "easy",
-   "details": "45 min | Recovery spin to prime legs for Tuesday | Z1-2, RPE 2-3, HR capped at top of Z2\nRide 45 min continuous on flowing or flat trails, seated on climbs, no efforts or segments\nLight drizzle (0.6 mm) is negligible. Use the trainer only if trails are slick.\nLast week's easy days became 100-157 load rides. Target under ~50 Garmin load today.\nOptional: 10 min hip and hamstring stretch after",
+   "details": "Warmup: 200 m easy freestyle, mixing in 50 m backstroke\nMain set: 6x100 m freestyle at easy-steady effort (RPE 4), 20 s rest\nCooldown: 200 m easy, choice of stroke\nTotal: 1000 m\nObjective: Flush out Sunday's ride and arrive fresh for Tuesday's double while the rain and wind keep you off the bike.",
    "fallback": ""
   },
   {
    "day": "Tue",
    "sport": "mtb",
    "session": "Committed double: AM tempo hills road ride + PM hard MTB group ride",
-   "duration_min": 155,
+   "duration_min": 150,
    "intensity": "hard",
-   "details": "AM Hills road ride: 70 min | Aerobic-high (tempo) stimulus, controlled | Z3, 76-90% FTP, RPE 5-6\nWarm-up: 15 min Z2\nMain: 3 x 8 min Z3 tempo on climbs (steady, seated), 5 min Z1-2 descent/recovery between\nFinish: Z2 to 70 min total. Nothing above Z3. Save the anaerobic work for tonight.\nFuel: bottle plus a carb-rich breakfast and lunch\n\nPM Group MTB ride: ~85 min | Committed hard group ride | Efforts as the group dictates\nSpin 10 min easy before the group rolls\nCarb drink 30-60 g/h if the ride goes over 75 min\nCarbs plus protein within 1 h after",
-   "fallback": "If HRV is well below baseline or RHR is 5+ bpm above 54: ride the AM session as 60 min all Z2 with no tempo. Still do the group ride, but sit in, skip sprints and attacks, and cut the last loop if your legs are flat."
+   "details": "AM road ride (before work):\n60 min | Controlled tempo climbing | Z3 (RPE 5-6) on climbs\nWarm-up: 15 min Z1-2\nMain: 3 x 10 min seated tempo climbing in Z3, with 5 min easy Z2 descent/recovery between\nCool-down: 5 min Z1\nStay in Z3 and don't chase KOMs; the PM ride supplies the high-end work.\nBetween rides: eat 60-80 g carbs at lunch.\nPM MTB group ride (after work):\n90 min | Committed hard group ride | Ride to feel, RPE up to 8-9 on surges\nWarm-up: 10-15 min easy before the pace lifts\nFuel: 1 bottle with ~40 g carbs (second session of the day)\nCool-down: 10 min easy spin home.",
+   "fallback": "If HRV is low, resting HR is 5+ bpm up, or sleep was poor: ride the AM as 45 min steady Z2 with no tempo. Still do the PM group ride, but sit in and skip the surges."
   },
   {
    "day": "Wed",
-   "sport": "swim",
-   "session": "Easy recovery swim (lunch)",
-   "duration_min": 30,
+   "sport": "cycling",
+   "session": "Easy recovery spin + mobility",
+   "duration_min": 60,
    "intensity": "easy",
-   "details": "Warmup: 200 m easy freestyle, mixing in backstroke\nMain set: 4 x 100 m easy aerobic (RPE 4), 20 s rest; then 4 x 50 m drill or pull buoy easy, 15 s rest\nCooldown: 200 m easy choice\nTotal: 1000 m\nObjective: Flush the legs after Tuesday's double with zero cycling load. If you ride instead, keep it to 40 min in Z1.",
+   "details": "45 min | Recovery spin | Z1-2, RPE 2-3\nRoll out early before the heat (up to 32.5\u00b0C)\nFlat route, cadence 90+, no intervals and no pushed climbs\nFollow with 15 min mobility/yoga flow: hips, hamstrings, thoracic spine.",
    "fallback": ""
   },
   {
    "day": "Thu",
-   "sport": "cycling",
-   "session": "AM indoor threshold intervals + lunch Workout A",
-   "duration_min": 95,
-   "intensity": "hard",
-   "details": "AM: 50 min | Threshold (aerobic-high) intervals, indoor and early before the 34\u00b0C heat | Z4, 95-102% FTP, RPE 7-8\nWarm-up: 12 min progressive Z1-Z2 including 2 x 30 s high cadence\nMain: 3 x 8 min Z4 at 95-102% FTP, 4 min Z1 recovery between\nCool-down: 6 min Z1\nUse a fan. Wear the HR strap and pair power so it records (last week's threshold logged load 1).\n\nLunch:\nWorkout A:\nWarm-up: 5 min row or bike + hip/ankle mobility + 2-3 ramp sets on squat\nBack Squat 4x5 (add 2.5 kg to last week if all reps were clean; 2-3 RIR)\nRomanian Deadlift 3x6 (2-3 RIR)\nPull-up 3x6 (2 RIR, assisted if needed)\nPallof Press 3x10/side\nSide Plank 3x30s/side\nRest: 2-3 min between heavy sets, 60 s for trunk work\nObjective: Build heavy hip and knee extension strength for pedal force, stopping at 2-3 RIR so Saturday's long ride isn't compromised.",
-   "fallback": "If signals are poor: ride 45 min Z2 indoors instead of the intervals. Do Workout A at 3 sets with loads held at 3 RIR, or do upper body and trunk only if very flat."
+   "sport": "gym",
+   "session": "Workout A (lunch, standalone)",
+   "duration_min": 45,
+   "intensity": "moderate",
+   "details": "Workout A:\nWarm-up: 5 min easy bike, leg swings, glute bridges 2x10, 2 ramp-up squat sets\nBack Squat 4x5 (heavy, 2 RIR; add load only if your last session moved well)\nRomanian Deadlift 3x6 (2 RIR)\nPull-up 3x6 (assisted if needed, 2 RIR)\nPallof Press 3x10/side\nSide Plank 3x30s/side\nCopenhagen Plank 2x20s/side\nRest: 2-3 min between heavy sets, 60 s between core sets\nObjective: Build heavy force for cycling economy and sprint power, finished at lunch so you're about 48 h clear before Saturday's long ride.",
+   "fallback": "If recovery signals are poor: do 2 sets per lift at 3 RIR, drop the RDL and keep the core work, or swap for 30 min yoga."
   },
   {
    "day": "Fri",
-   "sport": "yoga",
-   "session": "Indoor recovery yoga (replaces easy spin)",
-   "duration_min": 40,
+   "sport": "mtb",
+   "session": "Easy Z2 MTB (after work)",
+   "duration_min": 60,
    "intensity": "easy",
-   "details": "40 min | Active recovery to bring ACWR down | Very easy, no cardio load\nIndoors. Showers (7.4 mm) and 37.7\u00b0C heat rule out a useful outdoor ride.\nFocus: hips, hamstrings, glutes, thoracic spine and calves, plus 5 min of slow breathing to finish.\nThis replaces the planned spin because the acute load is already 902 against an optimal range of 409-716.\nHydrate well and eat carbs at dinner ahead of Saturday's ride.",
+   "details": "60 min | Aerobic recovery ride | Z2, RPE 3, conversational\nPick smooth, flowing trails; light drizzle forecast (0.3 mm), so avoid slick technical lines\nNo efforts or chasing on climbs; spin small gears\nKeep it genuinely easy to stay fresh for Saturday.",
    "fallback": ""
   },
   {
    "day": "Sat",
    "sport": "cycling",
-   "session": "Shortened Z2 road ride + afternoon Workout B (reduced)",
-   "duration_min": 145,
+   "session": "Long endurance road ride with tempo blocks",
+   "duration_min": 165,
    "intensity": "moderate",
-   "details": "AM Road ride: 100 min | Aerobic endurance, shortened for high ACWR | Z2, RPE 3-4, HR capped at top of Z2\nStart ~9 am so the ride falls ~45 h after Thursday's squats.\nSteady Z2 throughout. Take climbs seated at the top of Z2, with no surges, segments or tempo.\nTarget under ~120 Garmin load.\nFuel: 60-80 g carbs/h from the first 30 min, 500-750 ml fluid/h with electrolytes.\nConditions are dry and partly cloudy, 20-24\u00b0C. Ideal.\n\nAfternoon (6 h after the ride):\nWorkout B:\nWarm-up: 5 min easy row + glute activation + 2 ramp sets on leg press\nLeg Press 2x6 (loads as last planned Workout B, no progression this week; 2-3 RIR)\nHip Thrust 2x8 (2-3 RIR)\nOne-arm Dumbbell Row 2x8/side\nCopenhagen Plank 2x20s/side\nDead Bug 2x8/side\nRest: 2-3 min between heavy sets, 60 s for trunk work\nObjective: Keep the second heavy strength stimulus at half the volume, placed ~62 h before Tuesday's double, so strength is maintained without adding to an already high load.",
-   "fallback": "If signals are poor (HRV well below 42 ms or RHR 5+ bpm above ~53): ride 75 min all Z1-2. Skip Workout B, or do only the row, Copenhagen plank and dead bug."
+   "details": "2h45 | Aerobic endurance with tempo | Z2 with 3 x 15 min Z3 (RPE 5-6)\nRoll out around midday (about 48 h after Thursday's squats); 21-26\u00b0C, light drizzle only\nWarm-up: 30 min Z2\nMain: 3 x 15 min Z3 tempo, steady and seated, with 10 min Z2 between\nThen 60 min steady Z2\nCool-down: 10 min Z1\nFuel: 60-80 g carbs per hour starting in the first hour, plus 500-750 ml fluid per hour.",
+   "fallback": "If signals are poor: ride 2h30 all in Z2 with no tempo blocks, or cut to 90 min Z2 if HRV and resting HR are both off."
   },
   {
    "day": "Sun",
-   "sport": "mtb",
-   "session": "Short easy MTB + mobility",
-   "duration_min": 60,
+   "sport": "yoga",
+   "session": "Recovery yoga + mobility",
+   "duration_min": 45,
    "intensity": "easy",
-   "details": "45 min | Easy recovery MTB | Z1-2, RPE 2-3, HR capped at top of Z2\nRide solo or at the back of the group on flowing trails, seated on climbs, no efforts.\nDrizzle (0.2 mm) is negligible.\nTarget under ~40 Garmin load. Your recent easy rides drifted to 100-150, so cut the ride short if HR keeps rising.\nFollow with 15 min yoga or mobility (hips, hamstrings, thoracic spine).",
+   "details": "45 min gentle yoga/mobility at home (drizzle day): hip flexors, glutes, hamstrings, thoracic rotation and breathing work. An optional 20-30 min easy walk is fine if the rain clears. No riding today.",
    "fallback": ""
   }
  ],
- "generated_at": "2026-12-03T10:26:15.761306+00:00",
- "midweek_revision": true
+ "generated_at": "2026-12-06T16:02:03.247225+00:00"
 }

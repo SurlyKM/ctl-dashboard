@@ -1,22 +1,5 @@
 [
  {
-  "id": 22941368114,
-  "type": "road_biking",
-  "start": "2026-05-20 05:47:17",
-  "duration_s": 4345.76220703125,
-  "distance_m": 31068.7109375,
-  "elev_gain_m": 234.0,
-  "avg_hr": 127.0,
-  "max_hr": 177.0,
-  "avg_power": 146.0,
-  "norm_power": 223.0,
-  "calories": 735.0,
-  "training_load": 85.53720092773438,
-  "aerobic_te": 2.200000047683716,
-  "load": 85.5,
-  "sport": "cycling"
- },
- {
   "id": 22957435369,
   "type": "cycling",
   "start": "2026-05-21 08:31:00",
@@ -5182,10 +5165,32 @@
   "aerobic_te": 2.200000047683716,
   "anaerobic_te": 2.200000047683716,
   "te_label": "ANAEROBIC_CAPACITY",
-  "recovery_time_min": 2184,
   "te_benefit": 6,
+  "recovery_time_min": 2184,
   "fit_checked": true,
   "load": 71.7,
+  "sport": "mtb"
+ },
+ {
+  "id": 25308183584,
+  "type": "mountain_biking",
+  "start": "2026-12-06 20:40:21",
+  "duration_s": 509.9389953613281,
+  "distance_m": 2698.949951171875,
+  "elev_gain_m": 35.0,
+  "avg_hr": 110.0,
+  "max_hr": 132.0,
+  "avg_power": null,
+  "norm_power": null,
+  "calories": 63.0,
+  "training_load": 4.4045562744140625,
+  "aerobic_te": 0.30000001192092896,
+  "anaerobic_te": 0.0,
+  "te_label": "RECOVERY",
+  "recovery_time_min": 1911,
+  "te_benefit": 1,
+  "fit_checked": true,
+  "load": 4.4,
   "sport": "mtb"
  }
 ]

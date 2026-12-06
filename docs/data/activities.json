@@ -5187,8 +5187,8 @@
   "aerobic_te": 0.30000001192092896,
   "anaerobic_te": 0.0,
   "te_label": "RECOVERY",
-  "recovery_time_min": 1911,
   "te_benefit": 1,
+  "recovery_time_min": 1911,
   "fit_checked": true,
   "load": 4.4,
   "sport": "mtb"

@@ -5084,6 +5084,28 @@
   "sport": "swim"
  },
  {
+  "id": 25317650656,
+  "type": "cycling",
+  "start": "2026-12-03 08:29:44",
+  "duration_s": 1511.093017578125,
+  "distance_m": 8498.4404296875,
+  "elev_gain_m": 21.0,
+  "avg_hr": 118.0,
+  "max_hr": 138.0,
+  "avg_power": null,
+  "norm_power": null,
+  "calories": 215.0,
+  "training_load": 6.48126220703125,
+  "aerobic_te": 0.5,
+  "anaerobic_te": 0.0,
+  "te_label": "RECOVERY",
+  "recovery_time_min": 1877,
+  "te_benefit": 1,
+  "fit_checked": true,
+  "load": 6.5,
+  "sport": "cycling"
+ },
+ {
   "id": 25275847144,
   "type": "indoor_cycling",
   "start": "2026-12-03 17:33:32",
@@ -5192,5 +5214,27 @@
   "fit_checked": true,
   "load": 4.4,
   "sport": "mtb"
+ },
+ {
+  "id": 25316878943,
+  "type": "lap_swimming",
+  "start": "2026-12-07 17:39:44",
+  "duration_s": 1191.280029296875,
+  "distance_m": 1050.0,
+  "elev_gain_m": null,
+  "avg_hr": 113.0,
+  "max_hr": 147.0,
+  "avg_power": null,
+  "norm_power": null,
+  "calories": 172.0,
+  "training_load": 23.024429321289062,
+  "aerobic_te": 1.100000023841858,
+  "anaerobic_te": 0.6000000238418579,
+  "te_label": "RECOVERY",
+  "recovery_time_min": 563,
+  "te_benefit": 1,
+  "fit_checked": true,
+  "load": 23.0,
+  "sport": "swim"
  }
 ]

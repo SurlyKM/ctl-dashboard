@@ -1,17 +1,4 @@
 {
- "2026-05-22": {
-  "body_battery_high": 100,
-  "body_battery_low": 37,
-  "hrv_baseline_high": 54,
-  "hrv_baseline_low": 44,
-  "hrv_last_night": 52,
-  "hrv_status": "BALANCED",
-  "hrv_weekly_avg": 48,
-  "resting_hr": 45,
-  "sleep_s": 22800,
-  "sleep_score": 81,
-  "stress_avg": 22
- },
  "2026-05-23": {
   "body_battery_high": 100,
   "body_battery_low": 38,
@@ -2603,6 +2590,19 @@
   "resting_hr": 47,
   "sleep_s": 25860,
   "sleep_score": 86,
-  "stress_avg": 23
+  "stress_avg": 21
+ },
+ "2026-12-09": {
+  "body_battery_high": 100,
+  "body_battery_low": 53,
+  "hrv_baseline_high": 54,
+  "hrv_baseline_low": 42,
+  "hrv_last_night": 54,
+  "hrv_status": "BALANCED",
+  "hrv_weekly_avg": 52,
+  "resting_hr": 48,
+  "sleep_s": 26940,
+  "sleep_score": 91,
+  "stress_avg": 18
  }
 }

@@ -1,22 +1,5 @@
 [
  {
-  "id": 22967531829,
-  "type": "walking",
-  "start": "2026-05-22 15:17:00",
-  "duration_s": 747.4099731445312,
-  "distance_m": 1002.969970703125,
-  "elev_gain_m": 51.0,
-  "avg_hr": 124.0,
-  "max_hr": 157.0,
-  "avg_power": null,
-  "norm_power": null,
-  "calories": 98.0,
-  "training_load": 7.1271820068359375,
-  "aerobic_te": 0.5,
-  "load": 7.1,
-  "sport": "walk_hike"
- },
- {
   "id": 22979633132,
   "type": "walking",
   "start": "2026-05-23 17:54:13",
@@ -5279,8 +5262,8 @@
   "aerobic_te": 2.0999999046325684,
   "anaerobic_te": 2.200000047683716,
   "te_label": "SPEED",
-  "recovery_time_min": 2135,
   "te_benefit": 7,
+  "recovery_time_min": 2135,
   "fit_checked": true,
   "load": 69.0,
   "sport": "mtb"

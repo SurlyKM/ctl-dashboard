@@ -5310,8 +5310,8 @@
   "aerobic_te": 1.2999999523162842,
   "anaerobic_te": 0.800000011920929,
   "te_label": "RECOVERY",
-  "recovery_time_min": 178,
   "te_benefit": 1,
+  "recovery_time_min": 178,
   "fit_checked": true,
   "load": 27.8,
   "sport": "mtb"
@@ -5332,8 +5332,8 @@
   "aerobic_te": 2.0999999046325684,
   "anaerobic_te": 1.0,
   "te_label": "AEROBIC_BASE",
-  "recovery_time_min": 642,
   "te_benefit": 2,
+  "recovery_time_min": 642,
   "fit_checked": true,
   "load": 48.2,
   "sport": "cycling"

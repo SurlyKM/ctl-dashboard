@@ -2594,7 +2594,7 @@
  },
  "2026-12-09": {
   "body_battery_high": 100,
-  "body_battery_low": 53,
+  "body_battery_low": 48,
   "hrv_baseline_high": 54,
   "hrv_baseline_low": 42,
   "hrv_last_night": 54,
@@ -2603,6 +2603,6 @@
   "resting_hr": 48,
   "sleep_s": 26940,
   "sleep_score": 91,
-  "stress_avg": 18
+  "stress_avg": 24
  }
 }

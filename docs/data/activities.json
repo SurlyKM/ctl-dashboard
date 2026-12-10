@@ -1,22 +1,5 @@
 [
  {
-  "id": 22990248795,
-  "type": "virtual_ride",
-  "start": "2026-05-24 14:44:58",
-  "duration_s": 3171.0,
-  "distance_m": 19702.640625,
-  "elev_gain_m": 555.0,
-  "avg_hr": 153.0,
-  "max_hr": 183.0,
-  "avg_power": 206.0,
-  "norm_power": 227.63509122557414,
-  "calories": 626.0,
-  "training_load": 140.1837921142578,
-  "aerobic_te": 3.5,
-  "load": 140.2,
-  "sport": "cycling"
- },
- {
   "id": 23003013367,
   "type": "cycling",
   "start": "2026-05-25 16:18:59",

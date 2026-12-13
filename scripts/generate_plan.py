@@ -116,13 +116,56 @@ Return the plan in the required JSON schema. days has exactly 7 entries, Mon thr
 """
 
 
-def load_week_override(week_start: str) -> list[str]:
-    """One-off constraints for a single week, from the PLAN_OVERRIDE variable.
+def _parse_date(value) -> dt.date | None:
+    try:
+        return dt.date.fromisoformat(str(value).strip())
+    except ValueError:
+        return None
 
-    Value is JSON: {"week": "YYYY-MM-DD", "notes": ["...", "..."]}
-    The week field is the Monday the override applies to. If it does not
-    match the week being planned the override is ignored, so a stale value
-    expires by itself and never has to be deleted.
+
+def _range_override_note(data: dict, week_start: str) -> tuple[bool, str | None, str]:
+    """Decide whether a from/until override covers the week being planned.
+
+    Returns (applies, partial_note, label). The override applies when any
+    day of the plan week falls inside the range. If only some days do, a
+    note naming those days is returned so the model plans the rest as normal.
+    """
+    start = _parse_date(data.get("from"))
+    end = _parse_date(data.get("until"))
+    label = f"{data.get('from')}..{data.get('until')}"
+    if not start or not end:
+        print(f"Warning: PLAN_OVERRIDE range needs 'from' and 'until' as YYYY-MM-DD, got {label}, ignoring")
+        return False, None, label
+    if start > end:
+        print(f"Warning: PLAN_OVERRIDE 'from' is after 'until' ({label}), ignoring")
+        return False, None, label
+
+    monday = dt.date.fromisoformat(week_start)
+    week_days = [monday + dt.timedelta(days=i) for i in range(7)]
+    covered = [d for d in week_days if start <= d <= end]
+    if not covered:
+        print(f"PLAN_OVERRIDE range {label} does not cover week {week_start}, ignored")
+        return False, None, label
+    if len(covered) == 7:
+        return True, None, label
+
+    names = ", ".join(DAY_NAMES[d.weekday()] for d in covered)
+    return True, (f"These notes apply only to {names}. "
+                  f"Plan the other days of the week as normal."), label
+
+
+def load_week_override(week_start: str) -> list[str]:
+    """Temporary constraints from the PLAN_OVERRIDE variable.
+
+    Value is JSON in one of two forms:
+      {"week": "YYYY-MM-DD", "notes": ["...", "..."]}
+          The Monday of a single plan week.
+      {"from": "YYYY-MM-DD", "until": "YYYY-MM-DD", "notes": ["..."]}
+          An inclusive date range, e.g. a trip. Applies to every plan week
+          that overlaps it; a week only partly inside the range gets an
+          extra note naming the covered days.
+    If the value does not cover the week being planned it is ignored, so a
+    stale value expires by itself and never has to be deleted.
     """
     raw = (os.environ.get("PLAN_OVERRIDE") or "").strip()
     if not raw:
@@ -136,15 +179,23 @@ def load_week_override(week_start: str) -> list[str]:
         print("Warning: PLAN_OVERRIDE must be a JSON object, ignoring")
         return []
 
-    week = str(data.get("week", "")).strip()
-    if week != week_start:
-        print(f"PLAN_OVERRIDE tagged '{week}', planning {week_start}, ignored")
-        return []
+    partial_note = None
+    if "from" in data or "until" in data:
+        applies, partial_note, week = _range_override_note(data, week_start)
+        if not applies:
+            return []
+    else:
+        week = str(data.get("week", "")).strip()
+        if week != week_start:
+            print(f"PLAN_OVERRIDE tagged '{week}', planning {week_start}, ignored")
+            return []
 
     notes = data.get("notes") or []
     if isinstance(notes, str):
         notes = [notes]
     notes = [str(n).strip() for n in notes if str(n).strip()]
+    if notes and partial_note:
+        notes.append(partial_note)
     if notes:
         print(f"PLAN_OVERRIDE active for {week}: {len(notes)} note(s)")
         for n in notes:

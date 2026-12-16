@@ -5271,8 +5271,8 @@
   "aerobic_te": 3.299999952316284,
   "anaerobic_te": 2.0,
   "te_label": "AEROBIC_BASE",
-  "recovery_time_min": 1338,
   "te_benefit": 2,
+  "recovery_time_min": 1338,
   "fit_checked": true,
   "load": 133.3,
   "sport": "cycling"
@@ -5293,10 +5293,32 @@
   "aerobic_te": 3.200000047683716,
   "anaerobic_te": 2.9000000953674316,
   "te_label": "SPEED",
-  "recovery_time_min": 3395,
   "te_benefit": 7,
+  "recovery_time_min": 3395,
   "fit_checked": true,
   "load": 174.8,
   "sport": "mtb"
+ },
+ {
+  "id": 25411059370,
+  "type": "road_biking",
+  "start": "2026-12-16 17:21:17",
+  "duration_s": 4408.18310546875,
+  "distance_m": 30249.44921875,
+  "elev_gain_m": 282.0,
+  "avg_hr": 131.0,
+  "max_hr": 155.0,
+  "avg_power": null,
+  "norm_power": null,
+  "calories": 689.0,
+  "training_load": 49.621429443359375,
+  "aerobic_te": 2.4000000953674316,
+  "anaerobic_te": 0.20000000298023224,
+  "te_label": "AEROBIC_BASE",
+  "recovery_time_min": 1962,
+  "te_benefit": 2,
+  "fit_checked": true,
+  "load": 49.6,
+  "sport": "cycling"
  }
 ]

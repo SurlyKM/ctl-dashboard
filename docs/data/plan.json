@@ -1,9 +1,9 @@
 {
  "week_start": "2026-12-14",
  "training_phase": "Build",
- "weekly_objective": "Use a bike-only travel week to shift intensity from anaerobic MTB efforts toward threshold and tempo work, with two controlled quality rides and genuinely easy aerobic volume around them.",
- "quality_sessions": 2,
- "coach_says": "Travel means bikes only this week: no gym, no pool, and no Tuesday MTB group ride, so the Tuesday hills ride is your threshold session, Thursday is sweet-spot and Saturday is a long road ride with tempo blocks. Your HRV is balanced (7-day 51.9 ms, inside baseline), resting HR is flat, sleep is good and form is -9%, so you can train normally. ACWR of 0.83 is at the low end of optimal and isn't a reason to change anything. The main thing to watch is your easy days: your last 28 days were 43% anaerobic, and last Wednesday and Sunday ran hot, so keep Monday, Friday and Sunday truly zone 2 even when the trail invites you to push.",
+ "weekly_objective": "Build aerobic-high power with threshold and sweet-spot work plus long Z2 volume on the road and hardtail while travelling, keeping easy days genuinely easy.",
+ "quality_sessions": 3,
+ "coach_says": "Missing Wednesday's yoga is not a problem: your 50-load easy spin did the same job, and your signals are fine (7-day HRV 47.2 ms vs a ~46.2 baseline, resting HR only +1.8 bpm, sleep 84), so Thursday through Sunday stay as planned. I've added short no-equipment mobility after Friday and Sunday to cover the lost yoga work. Travel still rules out gym, pool and the Tuesday group ride. ACWR is 1.14, in Garmin's optimal band, so it isn't a concern, but your form is at -29%, right on the edge, so be honest with the Saturday fallback if Thursday leaves you flat.",
  "days": [
   {
    "day": "Mon",
@@ -38,8 +38,8 @@
    "session": "Sweet-spot tempo road ride (before work)",
    "duration_min": 50,
    "intensity": "hard",
-   "details": "50 min | Sweet-spot aerobic power | high Z3 to low Z4, RPE 6-7\nWarm-up: 12 min Z1-2 building\nMain: 2 x 12 min sweet spot (88-92% FTP, high Z3, RPE 6-7, steady seated), 4 min Z1 easy between\nCool-down: 10 min Z1-2\nLight drizzle possible: pick a flat or rolling route with good surfaces.",
-   "fallback": "If recovery signals are poor: 50 min Z2 steady, no intervals."
+   "details": "50 min | Sweet-spot aerobic power | high Z3 to low Z4, RPE 6-7\nWarm-up: 12 min Z1-2 building\nMain: 2 x 12 min sweet spot (88-92% FTP, high Z3, RPE 6-7, steady seated), 4 min Z1 easy between\nCool-down: 10 min Z1-2\nLight drizzle (0.3 mm) likely and no trainer while travelling: ride outdoors on a flat or rolling route with good surfaces, and use lights and a rain shell.\nStay sub-threshold; no surges or sprints.",
+   "fallback": "If HRV is well below baseline, RHR is 5+ bpm above ~50, sleep was poor or legs are still heavy from Tuesday: 50 min Z2 steady, no intervals."
   },
   {
    "day": "Fri",
@@ -47,7 +47,7 @@
    "session": "Long Z2 endurance road ride",
    "duration_min": 120,
    "intensity": "easy",
-   "details": "120 min | Aerobic endurance base | Z2, RPE 3-4\nSteady Z2 throughout on rolling roads; easy gears on climbs, no surges.\nFuelling: 60 g carbs/h from 30 min in, 500-750 ml fluid/h.\nDry and calm forecast.",
+   "details": "120 min | Aerobic endurance base | Z2, RPE 3-4\nSteady Z2 throughout on rolling roads; easy gears on climbs, no surges.\nFuelling: 60 g carbs/h from 30 min in, 500-750 ml fluid/h.\nDry and calm forecast.\nAfter: 10-15 min no-equipment mobility to replace Wednesday's yoga. Hip flexor stretch 2x45s/side, Pigeon 2x45s/side, Thoracic rotations 2x8/side, Cat-Cow 2x10.",
    "fallback": ""
   },
   {
@@ -56,8 +56,8 @@
    "session": "Long road ride with tempo blocks",
    "duration_min": 180,
    "intensity": "moderate",
-   "details": "180 min | Endurance with tempo (aerobic-high) | Z2 with Z3 blocks, RPE 5-6 on blocks\nStructure: 45 min Z2, then 2 x 20 min tempo Z3 (RPE 5-6, steady, seated) with 10 min Z2 between, then Z2 to finish (~85 min)\nKeep tempo blocks below threshold; no sprints or KOM attacks.\nFuelling: 60-80 g carbs/h from the start, 500-750 ml fluid/h. Eat before you're hungry.\nDry, overcast forecast.",
-   "fallback": "If recovery signals are poor or legs are heavy after Friday: 150 min Z2 only, no tempo blocks."
+   "details": "180 min | Endurance with tempo (aerobic-high) | Z2 with Z3 blocks, RPE 5-6 on blocks\nStructure: 45 min Z2, then 2 x 20 min tempo Z3 (RPE 5-6, steady, seated) with 10 min Z2 between, then Z2 to finish (~85 min)\nKeep tempo blocks below threshold; no sprints or KOM attacks.\nFuelling: 60-80 g carbs/h from the start, 500-750 ml fluid/h. Eat before you're hungry.\nPartly cloudy, dry, light wind forecast.",
+   "fallback": "If recovery signals are poor, form drops below -30% after Thursday or legs are heavy after Friday: 150 min Z2 only, no tempo blocks."
   },
   {
    "day": "Sun",
@@ -65,9 +65,10 @@
    "session": "Easy Z2 MTB spin",
    "duration_min": 75,
    "intensity": "easy",
-   "details": "75 min | Aerobic recovery on the hardtail | Z1-2, RPE 3-4\nFlowing trails or fire roads, seated easy climbing; walk or spin very steep pitches rather than surging.\nHard cap: HR at top of Z2. This is recovery, not a group-ride replacement.\nLight, calm conditions forecast.",
+   "details": "75 min | Aerobic recovery on the hardtail | Z1-2, RPE 3-4\nFlowing trails or fire roads, seated easy climbing; walk or spin very steep pitches rather than surging.\nHard cap: HR at top of Z2. This is recovery, not a group-ride replacement.\nFog forecast: use lights and stay on familiar trails.\nAfter: 10 min no-equipment core and mobility. Bird Dog 3x8/side, Side Plank 2x30s/side, Dead Bug 2x10/side, Hamstring stretch 2x45s/side.",
    "fallback": ""
   }
  ],
- "generated_at": "2026-12-13T22:22:15.171879+00:00"
+ "generated_at": "2026-12-16T18:54:42.352093+00:00",
+ "midweek_revision": true
 }

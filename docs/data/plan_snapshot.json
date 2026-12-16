@@ -2,14 +2,15 @@
  "tsb": -7.2,
  "ctl": 83.0,
  "atl": 79.8,
- "acwr": 0.83,
+ "acwr": 1.14,
  "acwr_band": "optimal",
- "hrv_status": "BALANCED",
+ "hrv_status": null,
  "resting_hr_14d_avg": 50.1,
  "override": [
   "Travelling only a road and hardtail mtb bike is available. No gym, no pool.",
   "Tuesday group MTB ride is not happening; do not schedule it.",
   "No gym sessions. Optional short no-equipment core/mobility only."
  ],
- "generated_at": "2026-12-13T22:22:15.171879+00:00"
+ "generated_at": "2026-12-13T22:22:15.171879+00:00",
+ "reviewed_week": "2026-12-14"
 }

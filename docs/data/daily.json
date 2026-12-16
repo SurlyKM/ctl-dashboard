@@ -2593,9 +2593,16 @@
   "stress_avg": 30
  },
  "2026-12-17": {
-  "body_battery_high": 58,
+  "body_battery_high": 81,
   "body_battery_low": 29,
-  "resting_hr": 52,
-  "stress_avg": 16
+  "hrv_baseline_high": 55,
+  "hrv_baseline_low": 43,
+  "hrv_last_night": 41,
+  "hrv_status": "BALANCED",
+  "hrv_weekly_avg": 46,
+  "resting_hr": 51,
+  "sleep_s": 25140,
+  "sleep_score": 76,
+  "stress_avg": 15
  }
 }

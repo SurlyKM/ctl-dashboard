@@ -5303,5 +5303,27 @@
   "fit_checked": true,
   "load": 49.6,
   "sport": "cycling"
+ },
+ {
+  "id": 25420673414,
+  "type": "road_biking",
+  "start": "2026-12-17 15:27:15",
+  "duration_s": 2811.455078125,
+  "distance_m": 18315.580078125,
+  "elev_gain_m": 412.0,
+  "avg_hr": 148.0,
+  "max_hr": 180.0,
+  "avg_power": null,
+  "norm_power": null,
+  "calories": 568.0,
+  "training_load": 129.90499877929688,
+  "aerobic_te": 3.0999999046325684,
+  "anaerobic_te": 2.200000047683716,
+  "te_label": "TEMPO",
+  "recovery_time_min": 1338,
+  "te_benefit": 3,
+  "fit_checked": true,
+  "load": 129.9,
+  "sport": "cycling"
  }
 ]

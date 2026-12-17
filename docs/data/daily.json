@@ -2593,7 +2593,7 @@
   "stress_avg": 30
  },
  "2026-12-17": {
-  "body_battery_high": 81,
+  "body_battery_high": 82,
   "body_battery_low": 29,
   "hrv_baseline_high": 55,
   "hrv_baseline_low": 43,

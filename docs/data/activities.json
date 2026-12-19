@@ -5295,5 +5295,27 @@
   "fit_checked": true,
   "load": 0.5,
   "sport": "yoga"
+ },
+ {
+  "id": 25440158625,
+  "type": "mountain_biking",
+  "start": "2026-12-19 08:20:20",
+  "duration_s": 14786.6015625,
+  "distance_m": 52610.109375,
+  "elev_gain_m": 1918.0,
+  "avg_hr": 110.0,
+  "max_hr": 187.0,
+  "avg_power": null,
+  "norm_power": null,
+  "calories": 1509.0,
+  "training_load": 81.654541015625,
+  "aerobic_te": 2.299999952316284,
+  "anaerobic_te": 2.200000047683716,
+  "te_label": "SPEED",
+  "recovery_time_min": 1699,
+  "te_benefit": 7,
+  "fit_checked": true,
+  "load": 81.7,
+  "sport": "mtb"
  }
 ]

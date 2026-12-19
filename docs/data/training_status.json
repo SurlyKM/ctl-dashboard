@@ -5,14 +5,14 @@
  "vo2max_generic_date": "2026-12-10",
  "vo2max_cycling_date": "2026-12-10",
  "assessment_source": "computed",
- "assessment_at": "2026-12-19T18:58",
- "acute_load": 726,
- "chronic_load": 691,
- "acwr": 1.05,
+ "assessment_at": "2026-12-20T01:15",
+ "acute_load": 596,
+ "chronic_load": 708,
+ "acwr": 0.84,
  "acwr_band": "optimal",
  "acute_optimal_range": [
-  553,
-  968
+  567,
+  991
  ],
  "load_aerobic_low": 1269,
  "load_aerobic_high": 440,
@@ -22,13 +22,13 @@
  "load_anaerobic_pct": 43,
  "load_balance_activities": 36,
  "load_balance_days": 28,
- "recovery_hours": 22,
+ "recovery_hours": 16,
  "recovery_from": "2026-12-19",
  "sleep_score_last": 89,
  "sleep_score_3n_avg": 80.7,
- "stress_3d_avg": 25.7,
+ "stress_3d_avg": 20.7,
  "hrv_status": "BALANCED",
  "vo2_change": 2.9,
- "vo2_change_days": 27,
+ "vo2_change_days": 28,
  "fitness_trend": 3
 }

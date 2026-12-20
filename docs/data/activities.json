@@ -5317,8 +5317,8 @@
   "aerobic_te": 2.4000000953674316,
   "anaerobic_te": 2.700000047683716,
   "te_label": "SPEED",
-  "recovery_time_min": 2368,
   "te_benefit": 7,
+  "recovery_time_min": 2368,
   "fit_checked": true,
   "load": 115.3,
   "sport": "mtb"

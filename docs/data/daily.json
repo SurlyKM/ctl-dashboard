@@ -2594,7 +2594,7 @@
  },
  "2026-12-20": {
   "body_battery_high": 100,
-  "body_battery_low": 37,
+  "body_battery_low": 36,
   "hrv_baseline_high": 55,
   "hrv_baseline_low": 43,
   "hrv_last_night": 54,

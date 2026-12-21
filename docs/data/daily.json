@@ -1,17 +1,4 @@
 {
- "2026-06-04": {
-  "body_battery_high": 47,
-  "body_battery_low": 9,
-  "hrv_baseline_high": 53,
-  "hrv_baseline_low": 44,
-  "hrv_last_night": 40,
-  "hrv_status": "UNBALANCED",
-  "hrv_weekly_avg": 43,
-  "resting_hr": 56,
-  "sleep_s": 24540,
-  "sleep_score": 72,
-  "stress_avg": 33
- },
  "2026-06-05": {
   "body_battery_high": 50,
   "body_battery_low": 19,
@@ -2603,6 +2590,12 @@
   "resting_hr": 51,
   "sleep_s": 26040,
   "sleep_score": 83,
-  "stress_avg": 9
+  "stress_avg": 18
+ },
+ "2026-12-22": {
+  "body_battery_high": 77,
+  "body_battery_low": 46,
+  "resting_hr": 51,
+  "stress_avg": 12
  }
 }

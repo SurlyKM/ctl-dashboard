@@ -5213,5 +5213,25 @@
   "fit_checked": true,
   "load": 26.1,
   "sport": "cycling"
+ },
+ {
+  "id": 25487283077,
+  "type": "cycling",
+  "start": "2026-12-23 07:07:00",
+  "duration_s": 60.0,
+  "distance_m": 1000.0,
+  "elev_gain_m": null,
+  "avg_hr": null,
+  "max_hr": null,
+  "avg_power": null,
+  "norm_power": null,
+  "calories": 15.0,
+  "training_load": null,
+  "aerobic_te": null,
+  "anaerobic_te": null,
+  "te_label": null,
+  "fit_checked": true,
+  "load": 0.5,
+  "sport": "cycling"
  }
 ]

@@ -5221,5 +5221,27 @@
   "fit_checked": true,
   "load": 7.6,
   "sport": "walk_hike"
+ },
+ {
+  "id": 25499599279,
+  "type": "walking",
+  "start": "2026-12-25 20:21:52",
+  "duration_s": 639.6640014648438,
+  "distance_m": 504.9800109863281,
+  "elev_gain_m": 34.0,
+  "avg_hr": 98.0,
+  "max_hr": 123.0,
+  "avg_power": null,
+  "norm_power": null,
+  "calories": 52.0,
+  "training_load": 1.8498992919921875,
+  "aerobic_te": 0.10000000149011612,
+  "anaerobic_te": 0.0,
+  "te_label": "RECOVERY",
+  "recovery_time_min": 0,
+  "te_benefit": 1,
+  "fit_checked": true,
+  "load": 1.8,
+  "sport": "walk_hike"
  }
 ]

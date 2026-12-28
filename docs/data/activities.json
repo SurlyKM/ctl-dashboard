@@ -5275,10 +5275,31 @@
   "aerobic_te": 0.10000000149011612,
   "anaerobic_te": 0.0,
   "te_label": "RECOVERY",
-  "recovery_time_min": 0,
   "te_benefit": 1,
+  "recovery_time_min": 0,
   "fit_checked": true,
   "load": 1.7,
   "sport": "walk_hike"
+ },
+ {
+  "id": 25528994860,
+  "type": "open_water_swimming",
+  "start": "2026-12-28 18:08:00",
+  "duration_s": 232.3040008544922,
+  "distance_m": 66.86000061035156,
+  "elev_gain_m": null,
+  "avg_hr": 88.0,
+  "max_hr": 114.0,
+  "avg_power": null,
+  "norm_power": null,
+  "calories": 21.0,
+  "training_load": 1.2016754150390625,
+  "aerobic_te": 0.10000000149011612,
+  "anaerobic_te": 0.0,
+  "te_label": "UNKNOWN",
+  "recovery_time_min": 0,
+  "fit_checked": true,
+  "load": 1.2,
+  "sport": "swim"
  }
 ]

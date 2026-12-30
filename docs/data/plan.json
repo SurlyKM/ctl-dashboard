@@ -1,9 +1,9 @@
 {
  "week_start": "2026-12-28",
- "training_phase": "Build",
- "weekly_objective": "Rebuild training rhythm after a disrupted holiday week with two controlled threshold/tempo rides and two long Z2 rides, using only the road bike and hardtail while travelling.",
- "quality_sessions": 2,
- "coach_says": "Because you're travelling with no gym or pool, this is a bike-focused rebuild week: Tuesday threshold hills and Saturday sweet-spot are the two quality rides, Friday and Sunday are long Z2 rides, and the Tuesday MTB group ride and all strength work are dropped. You're very fresh after a week of mostly walking (form +46%, HRV balanced at 51.9 ms, resting HR steady at 50), and the 0.13 ACWR only reflects that light week, not fatigue, so we're building back steadily rather than trying to win back lost load in one go. Keep the hard efforts at threshold and tempo rather than all-out, because your last 28 days are already heavy on anaerobic work, and switch to the fallback if HRV drops below about 43 ms or resting HR rises 5+ bpm on a hard day.",
+ "training_phase": "Base",
+ "weekly_objective": "Restart riding after a near-zero fortnight by turning Thursday into an easy ride, then keep the long Z2 ride, one sweet-spot session and a long MTB as planned.",
+ "quality_sessions": 1,
+ "coach_says": "You missed Mon-Wed while travelling, so we're not cramming Tuesday's threshold climbs back in. After almost two weeks with no riding, one quality session plus long aerobic rides is the safer way back. Thursday's forecast is now only a trace of drizzle, so the walk becomes an easy 50 min MTB spin to open the legs before Friday's long road ride; Saturday's sweet-spot and Sunday's long MTB stay as planned, with no gym or pool because of the travel override. Your ACWR of 0.03 and form of +62% just show that you've barely trained, not that you're fatigued, and HRV, resting HR and sleep all look good, so the plan builds back toward your normal load without adding extra.",
  "days": [
   {
    "day": "Mon",
@@ -34,11 +34,11 @@
   },
   {
    "day": "Thu",
-   "sport": "walk_hike",
-   "session": "Easy walk/hike + bodyweight mobility",
-   "duration_min": 60,
+   "sport": "mtb",
+   "session": "Easy Z2 MTB re-entry + optional core",
+   "duration_min": 50,
    "intensity": "easy",
-   "details": "60 min relaxed walk or hike. Drizzle is forecast (1.5 mm) and there is no trainer, so stay off the bike today and keep the legs fresh for Friday's long ride.\nEasy conversational pace.\nOptional 15 min no-equipment core and mobility afterwards: Bird Dog 3x8/side, Side Plank 3x30s/side, Single-leg Glute Bridge 3x10/side, Hip 90/90 switches 2x8/side.\nIf it turns out dry, a 45 min Z1-2 road spin can replace the walk.",
+   "details": "50 min | Get back on the bike and open the legs before Friday's long ride | Z1-2, RPE 2-4\nAfter work on the hardtail. Only a trace of drizzle is forecast (0.2 mm, wind 9 km/h), so pick firmer, well-draining trails or gravel.\n10 min Z1 roll-out\n35 min steady Z2; spin up climbs seated, no surges above Z3\n5 min Z1 cool-down\nOptional 10-15 min no-equipment core and mobility afterwards: Bird Dog 3x8/side, Side Plank 3x30s/side, Single-leg Glute Bridge 3x10/side, Hip 90/90 switches 2x8/side.\nIf the trails are sloppy, ride 45 min Z1-2 on the road instead. If it is properly raining, swap to a 60 min easy walk.",
    "fallback": ""
   },
   {
@@ -47,7 +47,7 @@
    "session": "Long Z2 endurance road ride",
    "duration_min": 180,
    "intensity": "easy",
-   "details": "180 min | Aerobic volume to rebuild chronic load | Z2, RPE 3-4\nNew Year's Day, dry and light wind, a good day for a long road ride.\n15 min Z1 warm-up\n150 min steady Z2; keep climbs at upper Z2 and avoid surging\n15 min Z1 cool-down\nFuelling: 60-80 g carbs per hour from the first 30 min, plus 500-750 ml of fluid per hour with electrolytes.",
+   "details": "180 min | Aerobic volume to rebuild chronic load | Z2, RPE 3-4\nNew Year's Day, overcast and dry with wind up to 15 km/h, a good day for a long road ride.\n15 min Z1 warm-up\n150 min steady Z2; keep climbs at upper Z2 and avoid surging\n15 min Z1 cool-down\nFuelling: 60-80 g carbs per hour from the first 30 min, plus 500-750 ml of fluid per hour with electrolytes.",
    "fallback": ""
   },
   {
@@ -56,7 +56,7 @@
    "session": "Sweet-spot tempo road ride",
    "duration_min": 50,
    "intensity": "hard",
-   "details": "50 min | Sustained sub-threshold (sweet-spot) endurance | Upper Z3 to low Z4, RPE 6-7 on efforts\nDry roads, light wind.\n12 min Z1-2 warm-up with 3x1 min at Z3\n3x8 min sweet spot at upper Z3 to low Z4, steady cadence 85-95 rpm, flat or gently rolling road\nRecovery: 3 min easy Z1-2 between each\n8 min Z1-2 cool-down",
+   "details": "50 min | Sustained sub-threshold (sweet-spot) endurance | Upper Z3 to low Z4, RPE 6-7 on efforts\nDry roads, overcast, wind up to 17 km/h; pick a sheltered loop for the efforts.\n12 min Z1-2 warm-up with 3x1 min at Z3\n3x8 min sweet spot at upper Z3 to low Z4, steady cadence 85-95 rpm, flat or gently rolling road\nRecovery: 3 min easy Z1-2 between each\n8 min Z1-2 cool-down",
    "fallback": "Ride 50-60 min in Z2 with no efforts; if signals are poor, swap to a 30 min Z1 spin."
   },
   {
@@ -65,9 +65,10 @@
    "session": "Long endurance MTB",
    "duration_min": 150,
    "intensity": "easy",
-   "details": "150 min | Long aerobic ride with skills time on the hardtail | Z2, RPE 3-4\nOvercast with little rain expected (0 mm).\n15 min Z1 roll-out\n120 min Z2 on trails; climb seated and steady, with no all-out punches (cap short climbs at Z3)\n15 min Z1 cool-down\nFuelling: 60-80 g carbs per hour from the first 30 min, plus 500-750 ml of fluid per hour.",
+   "details": "150 min | Long aerobic ride with skills time on the hardtail | Z2, RPE 3-4\nOvercast, little rain expected (0 mm), wind up to 19 km/h; the trails should give some shelter.\n15 min Z1 roll-out\n120 min Z2 on trails; climb seated and steady, with no all-out punches (cap short climbs at Z3)\n15 min Z1 cool-down\nFuelling: 60-80 g carbs per hour from the first 30 min, plus 500-750 ml of fluid per hour.",
    "fallback": ""
   }
  ],
- "generated_at": "2026-12-27T14:04:22.309235+00:00"
+ "generated_at": "2026-12-30T16:00:43.224254+00:00",
+ "midweek_revision": true
 }

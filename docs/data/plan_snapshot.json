@@ -2,7 +2,7 @@
  "tsb": 34.5,
  "ctl": 75.6,
  "atl": 37.2,
- "acwr": 0.13,
+ "acwr": 0.03,
  "acwr_band": "low",
  "hrv_status": "BALANCED",
  "resting_hr_14d_avg": 50.1,
@@ -11,5 +11,6 @@
   "Tuesday group MTB ride is not happening; do not schedule it.",
   "No gym sessions. Optional short no-equipment core/mobility only."
  ],
- "generated_at": "2026-12-27T14:04:22.309235+00:00"
+ "generated_at": "2026-12-27T14:04:22.309235+00:00",
+ "reviewed_week": "2026-12-28"
 }

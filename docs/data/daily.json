@@ -1,17 +1,4 @@
 {
- "2026-06-13": {
-  "body_battery_high": 100,
-  "body_battery_low": 48,
-  "hrv_baseline_high": 53,
-  "hrv_baseline_low": 43,
-  "hrv_last_night": 56,
-  "hrv_status": "BALANCED",
-  "hrv_weekly_avg": 49,
-  "resting_hr": 50,
-  "sleep_s": 33655,
-  "sleep_score": 94,
-  "stress_avg": 17
- },
  "2026-06-14": {
   "body_battery_high": 100,
   "body_battery_low": 30,

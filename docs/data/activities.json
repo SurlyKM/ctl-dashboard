@@ -1,22 +1,5 @@
 [
  {
-  "id": 23239904002,
-  "type": "road_biking",
-  "start": "2026-06-14 06:51:16",
-  "duration_s": 6986.89111328125,
-  "distance_m": 50288.23046875,
-  "elev_gain_m": 882.0,
-  "avg_hr": 146.0,
-  "max_hr": 184.0,
-  "avg_power": null,
-  "norm_power": null,
-  "calories": 1279.0,
-  "training_load": 182.83595275878906,
-  "aerobic_te": 3.700000047683716,
-  "load": 182.8,
-  "sport": "cycling"
- },
- {
   "id": 23253570216,
   "type": "hiking",
   "start": "2026-06-15 11:50:07",

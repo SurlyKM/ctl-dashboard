@@ -5216,8 +5216,8 @@
   "aerobic_te": 0.30000001192092896,
   "anaerobic_te": 0.0,
   "te_label": "RECOVERY",
-  "recovery_time_min": 0,
   "te_benefit": 1,
+  "recovery_time_min": 0,
   "fit_checked": true,
   "load": 3.9,
   "sport": "walk_hike"
@@ -5238,8 +5238,8 @@
   "aerobic_te": 0.30000001192092896,
   "anaerobic_te": 0.0,
   "te_label": "RECOVERY",
-  "recovery_time_min": 0,
   "te_benefit": 1,
+  "recovery_time_min": 0,
   "fit_checked": true,
   "load": 3.8,
   "sport": "walk_hike"
@@ -5260,8 +5260,8 @@
   "aerobic_te": 1.600000023841858,
   "anaerobic_te": 0.4000000059604645,
   "te_label": "AEROBIC_BASE",
-  "recovery_time_min": 429,
   "te_benefit": 2,
+  "recovery_time_min": 429,
   "fit_checked": true,
   "load": 25.9,
   "sport": "walk_hike"
@@ -5282,8 +5282,8 @@
   "aerobic_te": 0.8999999761581421,
   "anaerobic_te": 0.0,
   "te_label": "RECOVERY",
-  "recovery_time_min": 0,
   "te_benefit": 1,
+  "recovery_time_min": 0,
   "fit_checked": true,
   "load": 11.9,
   "sport": "walk_hike"
@@ -5304,8 +5304,8 @@
   "aerobic_te": 0.20000000298023224,
   "anaerobic_te": 0.0,
   "te_label": "RECOVERY",
-  "recovery_time_min": 0,
   "te_benefit": 1,
+  "recovery_time_min": 0,
   "fit_checked": true,
   "load": 3.2,
   "sport": "walk_hike"

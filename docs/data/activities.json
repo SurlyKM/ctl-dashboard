@@ -1,39 +1,5 @@
 [
  {
-  "id": 23263447619,
-  "type": "walking",
-  "start": "2026-06-16 09:27:30",
-  "duration_s": 1266.133056640625,
-  "distance_m": 1471.0699462890625,
-  "elev_gain_m": 44.0,
-  "avg_hr": 93.0,
-  "max_hr": 124.0,
-  "avg_power": null,
-  "norm_power": null,
-  "calories": 107.0,
-  "training_load": 3.5892791748046875,
-  "aerobic_te": 0.20000000298023224,
-  "load": 3.6,
-  "sport": "walk_hike"
- },
- {
-  "id": 23266134732,
-  "type": "walking",
-  "start": "2026-06-16 17:01:15",
-  "duration_s": 2001.762939453125,
-  "distance_m": 2213.0,
-  "elev_gain_m": 42.0,
-  "avg_hr": 96.0,
-  "max_hr": 133.0,
-  "avg_power": null,
-  "norm_power": null,
-  "calories": 167.0,
-  "training_load": 3.8579864501953125,
-  "aerobic_te": 0.30000001192092896,
-  "load": 3.9,
-  "sport": "walk_hike"
- },
- {
   "id": 23276666590,
   "type": "walking",
   "start": "2026-06-17 10:07:05",
@@ -5309,5 +5275,27 @@
   "fit_checked": true,
   "load": 3.2,
   "sport": "walk_hike"
+ },
+ {
+  "id": 25583569377,
+  "type": "mountain_biking",
+  "start": "2027-01-02 17:25:01",
+  "duration_s": 4369.5048828125,
+  "distance_m": 15258.759765625,
+  "elev_gain_m": 559.0,
+  "avg_hr": 126.0,
+  "max_hr": 168.0,
+  "avg_power": null,
+  "norm_power": null,
+  "calories": 620.0,
+  "training_load": 93.8699951171875,
+  "aerobic_te": 2.5,
+  "anaerobic_te": 2.5,
+  "te_label": "SPEED",
+  "recovery_time_min": 2195,
+  "te_benefit": 7,
+  "fit_checked": true,
+  "load": 93.9,
+  "sport": "mtb"
  }
 ]
